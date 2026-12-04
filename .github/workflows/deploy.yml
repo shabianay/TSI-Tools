@@ -7,6 +7,7 @@
 #   SSH_PRIVATE_KEY  isi kunci privat khusus deploy (pasangan kunci publiknya dipasang di server)
 #   SSH_KNOWN_HOSTS  hasil "ssh-keyscan -p PORT HOST" (mencegah server palsu)
 #   CLOUDFLARE_ZONE_ID, CLOUDFLARE_API_TOKEN   (opsional, untuk purge cache otomatis; izin token: Zone → Cache Purge)
+#   OWNER_EMAIL, OWNER_PASSWORD   akun pengelola website (dibuat/diperbarui otomatis tiap deploy; password min. 10, disarankan 16+)
 #
 # Variables (tab Variables, opsional):
 #   APP_DIR   folder aplikasi di server, relatif dari home (default: tsi-tools)
@@ -123,6 +124,27 @@ jobs:
           # .env, database, dan storage di server tidak ada di paket → tidak tertimpa
           tar -czf - -C pkg/tsi-tools . | ssh server "mkdir -p ~/$APP_DIR && tar -xzf - -C ~/$APP_DIR"
           ssh server "cd ~/$APP_DIR && PHP='$PHP_BIN' bash setup-server.sh < /dev/null"
+
+      - name: Akun pengelola (dari Secrets)
+        if: steps.cfg.outputs.deploy == 'true'
+        env:
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+          OWNER_PASSWORD: ${{ secrets.OWNER_PASSWORD }}
+          APP_DIR: ${{ vars.APP_DIR || 'tsi-tools' }}
+          PHP_BIN: ${{ vars.PHP_BIN || 'php' }}
+        run: |
+          if [ -z "$OWNER_EMAIL" ] || [ -z "$OWNER_PASSWORD" ]; then
+            echo "::warning::OWNER_EMAIL / OWNER_PASSWORD belum diisi — akun pengelola tidak dibuat/diperbarui."
+            exit 0
+          fi
+          if ! printf '%s' "$OWNER_EMAIL" | grep -qE '^[^@[:space:]'"'"']+@[^@[:space:]'"'"']+\.[^@[:space:]'"'"']+$'; then
+            echo "::error::OWNER_EMAIL bukan alamat email yang valid."
+            exit 1
+          fi
+          # Password lewat stdin SSH: tidak muncul di log maupun di daftar proses server.
+          # Dibuat bila belum ada, diperbarui bila berbeda, dibiarkan bila sudah sama.
+          printf '%s' "$OWNER_PASSWORD" | ssh server \
+            "cd ~/$APP_DIR && $PHP_BIN artisan owner:create --email='$OWNER_EMAIL' --password-stdin --no-interaction"
 
       - name: Purge cache Cloudflare
         if: steps.cfg.outputs.deploy == 'true'

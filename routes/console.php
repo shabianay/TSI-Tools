@@ -8,10 +8,15 @@ use Illuminate\Support\Facades\Validator;
 /*
  * Membuat atau memperbarui akun pemilik (satu-satunya pengguna).
  * Contoh: php artisan owner:create --email=saya@contoh.com
+ * Otomatis (GitHub Actions): printf '%s' "$PASSWORD" | php artisan owner:create --email=... --password-stdin
+ *   (password lewat stdin: tidak terlihat di daftar proses server maupun di log)
  */
-Artisan::command('owner:create {--email=} {--name=Pemilik} {--password=}', function () {
-    $email = $this->option('email') ?: $this->ask('Email pemilik');
-    $password = $this->option('password') ?: $this->secret('Password (minimal 10 karakter)');
+Artisan::command('owner:create {--email=} {--name=Pemilik} {--password=} {--password-stdin}', function () {
+    $fromStdin = (bool) $this->option('password-stdin');
+    $email = $this->option('email') ?: ($fromStdin ? null : $this->ask('Email pemilik'));
+    $password = $fromStdin
+        ? rtrim((string) stream_get_contents(STDIN), "\r\n")
+        : ($this->option('password') ?: $this->secret('Password (minimal 10 karakter)'));
 
     $validator = Validator::make(compact('email', 'password'), [
         'email' => ['required', 'email'],
@@ -25,6 +30,13 @@ Artisan::command('owner:create {--email=} {--name=Pemilik} {--password=}', funct
         return 1;
     }
 
+    $existing = User::where('email', $email)->first();
+    if ($existing && Hash::check($password, $existing->password)) {
+        $this->info('Akun pemilik sudah sesuai, tidak ada perubahan.');
+
+        return 0;
+    }
+
     $others = User::where('email', '!=', $email)->count();
     if ($others > 0 && ! $this->confirm("Sudah ada {$others} akun lain. Lanjutkan tetap membuat/memperbarui akun ini?", true)) {
         return 1;
@@ -35,7 +47,8 @@ Artisan::command('owner:create {--email=} {--name=Pemilik} {--password=}', funct
         ['name' => $this->option('name'), 'password' => Hash::make($password)],
     );
 
-    $this->info("Akun pemilik siap: {$user->email}");
+    // Mode otomatis berjalan di log yang bisa publik: email tidak dicetak
+    $this->info(($existing ? 'Password akun pemilik diperbarui' : 'Akun pemilik dibuat').($fromStdin ? '.' : ": {$user->email}"));
 
     return 0;
 })->purpose('Buat atau perbarui akun pemilik website');

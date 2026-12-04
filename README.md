@@ -222,8 +222,10 @@ Karena itu `setup-server.sh` tidak mencetak alamat login saat berjalan otomatis.
      - `CLOUDFLARE_API_TOKEN`: Cloudflare → My Profile → API Tokens → Create Token → *Custom*,
        izin **Zone → Cache Purge → Purge**, hanya untuk zona `thesolutionid.my.id`
 5. Bila `php` di SSH versinya < 8.2, buat **Variable** `PHP_BIN`, misalnya `/opt/alt/php83/usr/bin/php`.
-6. **Deploy pertama**, lalu buat akun pengelola **sekali** lewat SSH: `cd ~/tsi-tools && php artisan owner:create`.
-   Password tidak pernah lewat GitHub.
+6. **Akun pengelola otomatis:** tambahkan secret `OWNER_EMAIL` dan `OWNER_PASSWORD` (≥ 16 karakter disarankan).
+   Setiap deploy, akun dibuat bila belum ada dan password diperbarui bila secret diganti.
+   Password dikirim lewat stdin SSH sehingga tidak muncul di log ataupun daftar proses server.
+   Alternatif tanpa secret: sekali lewat SSH `cd ~/tsi-tools && php artisan owner:create`.
 7. Arahkan subdomain ke `~/tsi-tools/public` dengan symlink (lihat `PANDUAN-UNGGAH.md` langkah 3).
 
 Setelah itu cukup `git push` ke `main`. Deploy manual: tab **Actions** → *Tes & Deploy* → **Run workflow**.
