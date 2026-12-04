@@ -137,10 +137,14 @@ jobs:
             echo "::warning::OWNER_EMAIL / OWNER_PASSWORD belum diisi — akun pengelola tidak dibuat/diperbarui."
             exit 0
           fi
-          if ! printf '%s' "$OWNER_EMAIL" | grep -qE '^[^@[:space:]'"'"']+@[^@[:space:]'"'"']+\.[^@[:space:]'"'"']+$'; then
-            echo "::error::OWNER_EMAIL bukan alamat email yang valid."
+          # Buang spasi, baris baru, dan tanda kutip yang sering ikut saat menempel secret
+          email=$(printf '%s' "$OWNER_EMAIL" | tr -d '\r\n\t "'"'")
+          re='^[^@]+@[^@]+\.[^@]+$'
+          if ! [[ "$email" =~ $re ]]; then
+            echo "::error::OWNER_EMAIL bukan alamat email yang valid (periksa isi secret: hanya alamat email, tanpa tanda kutip)."
             exit 1
           fi
+          OWNER_EMAIL="$email"
           # Password lewat stdin SSH: tidak muncul di log maupun di daftar proses server.
           # Dibuat bila belum ada, diperbarui bila berbeda, dibiarkan bila sudah sama.
           printf '%s' "$OWNER_PASSWORD" | ssh server \

@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Validator;
 Artisan::command('owner:create {--email=} {--name=Pemilik} {--password=} {--password-stdin}', function () {
     $fromStdin = (bool) $this->option('password-stdin');
     $email = $this->option('email') ?: ($fromStdin ? null : $this->ask('Email pemilik'));
+    $email = trim((string) $email, " \t\r\n\"'");
     $password = $fromStdin
         ? rtrim((string) stream_get_contents(STDIN), "\r\n")
         : ($this->option('password') ?: $this->secret('Password (minimal 8 karakter)'));
