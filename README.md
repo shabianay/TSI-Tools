@@ -45,7 +45,7 @@ composer install
 npm install
 cp .env.example .env && php artisan key:generate
 php artisan migrate
-php artisan owner:create            # buat akun pemilik (email + password ≥ 10 karakter)
+php artisan owner:create            # buat akun pemilik (email + password ≥ 8 karakter)
 npm run build                       # menyalin WASM/data bahasa ke public/vendor lalu build aset
 php artisan serve
 ```
@@ -139,7 +139,7 @@ Langkah unggah versi baru:
    Perintah ini juga membuat ulang halaman statis (`public/page-cache`). **Wajib setiap kali unggah versi baru**,
    karena nama file CSS/JS hasil build berubah. Bila memakai Cloudflare, lanjutkan dengan *Purge Everything*.
 4. Pertama kali saja: `php artisan key:generate` (jika `APP_KEY` kosong), `php artisan owner:create --email=...`
-   dengan password panjang (≥ 16 karakter, campuran huruf/angka/simbol).
+   dengan password minimal 8 karakter.
 5. Aktifkan **OPcache** di pengaturan PHP hosting (cPanel → Select PHP Version → Extensions).
 6. Pasang cron `* * * * * cd /path/ke/proyek && php artisan schedule:run >/dev/null 2>&1`
    untuk cadangan database harian (`storage/app/backups`, 14 terakhir disimpan). Cadangan manual: `php artisan db:backup`.
@@ -222,7 +222,7 @@ Karena itu `setup-server.sh` tidak mencetak alamat login saat berjalan otomatis.
      - `CLOUDFLARE_API_TOKEN`: Cloudflare → My Profile → API Tokens → Create Token → *Custom*,
        izin **Zone → Cache Purge → Purge**, hanya untuk zona `thesolutionid.my.id`
 5. Bila `php` di SSH versinya < 8.2, buat **Variable** `PHP_BIN`, misalnya `/opt/alt/php83/usr/bin/php`.
-6. **Akun pengelola otomatis:** tambahkan secret `OWNER_EMAIL` dan `OWNER_PASSWORD` (≥ 16 karakter disarankan).
+6. **Akun pengelola otomatis:** tambahkan secret `OWNER_EMAIL` dan `OWNER_PASSWORD` (minimal 8 karakter).
    Setiap deploy, akun dibuat bila belum ada dan password diperbarui bila secret diganti.
    Password dikirim lewat stdin SSH sehingga tidak muncul di log ataupun daftar proses server.
    Alternatif tanpa secret: sekali lewat SSH `cd ~/tsi-tools && php artisan owner:create`.

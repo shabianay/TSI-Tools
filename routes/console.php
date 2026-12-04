@@ -16,11 +16,11 @@ Artisan::command('owner:create {--email=} {--name=Pemilik} {--password=} {--pass
     $email = $this->option('email') ?: ($fromStdin ? null : $this->ask('Email pemilik'));
     $password = $fromStdin
         ? rtrim((string) stream_get_contents(STDIN), "\r\n")
-        : ($this->option('password') ?: $this->secret('Password (minimal 10 karakter)'));
+        : ($this->option('password') ?: $this->secret('Password (minimal 8 karakter)'));
 
     $validator = Validator::make(compact('email', 'password'), [
         'email' => ['required', 'email'],
-        'password' => ['required', 'string', 'min:10'],
+        'password' => ['required', 'string', 'min:8'],
     ]);
     if ($validator->fails()) {
         foreach ($validator->errors()->all() as $error) {

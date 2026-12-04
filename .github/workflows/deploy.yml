@@ -7,7 +7,7 @@
 #   SSH_PRIVATE_KEY  isi kunci privat khusus deploy (pasangan kunci publiknya dipasang di server)
 #   SSH_KNOWN_HOSTS  hasil "ssh-keyscan -p PORT HOST" (mencegah server palsu)
 #   CLOUDFLARE_ZONE_ID, CLOUDFLARE_API_TOKEN   (opsional, untuk purge cache otomatis; izin token: Zone → Cache Purge)
-#   OWNER_EMAIL, OWNER_PASSWORD   akun pengelola website (dibuat/diperbarui otomatis tiap deploy; password min. 10, disarankan 16+)
+#   OWNER_EMAIL, OWNER_PASSWORD   akun pengelola website (dibuat/diperbarui otomatis tiap deploy; password minimal 8 karakter)
 #
 # Variables (tab Variables, opsional):
 #   APP_DIR   folder aplikasi di server, relatif dari home (default: tsi-tools)

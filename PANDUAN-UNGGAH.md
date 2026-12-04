@@ -28,7 +28,7 @@ bash setup-server.sh            # membuat .env, kunci aplikasi, database, akun p
 ```
 
 `setup-server.sh` akan:
-- menanyakan **email dan password akun pengelola**. Gunakan password baru, minimal 16 karakter campuran.
+- menanyakan **email dan password akun pengelola**. Password minimal 8 karakter.
 - menampilkan **alamat login rahasia** di akhir. Simpan alamat itu.
 
 **Bila `php -v` di bawah 8.2:** cari PHP yang lebih baru dengan `ls /opt/alt/php8*/usr/bin/php /usr/local/php8*/bin/php`,

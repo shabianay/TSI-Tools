@@ -39,7 +39,7 @@ echo "== Database"
 
 if [ "$("$PHP" artisan tinker --execute 'echo \App\Models\User::count();' 2>/dev/null | tail -1)" = "0" ]; then
     if [ -t 0 ]; then
-        echo "== Membuat akun pengelola (password minimal 10 karakter; disarankan 16+ campuran)"
+        echo "== Membuat akun pengelola (password minimal 8 karakter)"
         "$PHP" artisan owner:create || echo "!! Akun belum dibuat. Ulangi nanti: $PHP artisan owner:create"
     else
         echo "!! Belum ada akun pengelola. Jalankan: $PHP artisan owner:create"
