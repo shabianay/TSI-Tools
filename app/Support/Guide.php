@@ -1,0 +1,214 @@
+<?php
+
+namespace App\Support;
+
+/**
+ * Isi halaman Panduan. Setiap alat punya tiga langkah (unggah, atur, unduh);
+ * gambar langkah ke-n ada di public/img/panduan/{slug}-{n}.jpg (screenshot aplikasi
+ * dengan dokumen contoh fiktif). Langkah tanpa gambar tetap tampil sebagai teks.
+ */
+class Guide
+{
+    public static function for(string $slug): ?array
+    {
+        $g = self::all()[$slug] ?? null;
+        if (! $g) {
+            return null;
+        }
+        foreach ($g['steps'] as $i => &$step) {
+            $file = "img/panduan/{$slug}-".($i + 1).'.jpg';
+            $step['image'] = is_file(public_path($file)) ? asset($file) : null;
+        }
+
+        return $g;
+    }
+
+    /** Lebar & tinggi gambar panduan agar browser menyisakan tempat sebelum gambar dimuat. */
+    public static function dimensions(?string $url): array
+    {
+        static $cache = [];
+        if (! $url) {
+            return [null, null];
+        }
+        $path = public_path(ltrim((string) parse_url($url, PHP_URL_PATH), '/'));
+
+        return $cache[$path] ??= (is_file($path) && ($s = @getimagesize($path)) ? [$s[0], $s[1]] : [null, null]);
+    }
+
+    public static function image(string $name): ?string
+    {
+        $file = "img/panduan/{$name}.jpg";
+
+        return is_file(public_path($file)) ? asset($file) : null;
+    }
+
+    public static function all(): array
+    {
+        $unduh = 'Klik **Unduh**. Bila ada beberapa hasil, klik **Unduh semua (ZIP)**. Setelah selesai, klik **Hapus hasil & file** agar file hilang dari memori browser.';
+
+        return [
+            'kompres-pdf' => [
+                'intro' => 'Memperkecil PDF agar muat di batas unggah portal (default di bawah 1 MB). Teks dan garis tidak pernah diubah menjadi gambar, jadi tetap tajam.',
+                'steps' => [
+                    ['title' => 'Pilih PDF', 'body' => 'Seret satu atau beberapa PDF ke kotak unggah, atau klik **Pilih file**. Boleh banyak file sekaligus; semuanya diproses bergiliran.'],
+                    ['title' => 'Atur target ukuran', 'body' => 'Biarkan **Kecilkan sampai di bawah 1 MB** tercentang, atau ubah angkanya sesuai batas portal (mis. 0,5 MB). Level **Seimbang** cocok untuk sebagian besar dokumen. Dua centang tambahan (abu-abu dan di bawah 100 dpi) hanya dipakai bila target tetap tidak tercapai. Klik **Kompres**.'],
+                    ['title' => 'Periksa dan unduh', 'body' => 'Hasil menampilkan ukuran sebelum → sesudah, pengaturan yang dipakai, dan nilai SSIM (makin mendekati 1, makin mirip aslinya). Bandingkan pratinjau Sebelum/Sesudah, lalu klik **Unduh**.'],
+                ],
+                'tips' => [
+                    'Bila muncul "Target belum tercapai", aplikasi sudah memberi hasil terkecil yang masih jelas. Coba centang opsi abu-abu, atau pecah PDF lewat Pisah PDF.',
+                    'PDF yang isinya hampir semua teks biasanya sudah kecil dan sulit diperkecil lagi; file asli akan dikembalikan bila hasil tidak lebih kecil.',
+                    'PDF berpassword harus dibuka kuncinya dulu.',
+                ],
+            ],
+            'kompres-gambar' => [
+                'intro' => 'Memperkecil foto atau hasil scan JPG, PNG, dan WebP, misalnya foto KTP atau pas foto untuk formulir online.',
+                'steps' => [
+                    ['title' => 'Pilih gambar', 'body' => 'Seret satu atau beberapa gambar ke kotak unggah, atau klik **Pilih file**.'],
+                    ['title' => 'Atur target dan format', 'body' => 'Atur target ukuran (default di bawah 1 MB). Aplikasi memperkecil dimensi lebih dulu baru kualitas, supaya tidak muncul kotak-kotak. **Format hasil** bisa dibiarkan "Sama seperti asli"; PNG besar otomatis diubah ke JPG bila perlu. Klik **Kompres**.'],
+                    ['title' => 'Periksa dan unduh', 'body' => 'Klik pratinjau untuk membuka gambar ukuran penuh dan pastikan tulisannya terbaca. Lalu klik **Unduh**.'],
+                ],
+                'tips' => [
+                    'Batas bawah: sisi terpanjang 1200 px dan kualitas 50, agar isi tetap jelas.',
+                    'Gambar transparan (logo PNG) tidak diubah ke JPG; bila perlu kecil, pilih format WebP.',
+                ],
+            ],
+            'kompres-docx' => [
+                'intro' => 'Memperkecil gambar di dalam dokumen Word (juga PowerPoint dan Excel). Teks dan format tidak berubah.',
+                'steps' => [
+                    ['title' => 'Pilih dokumen', 'body' => 'Seret file DOCX, PPTX, atau XLSX ke kotak unggah.'],
+                    ['title' => 'Atur target', 'body' => 'Atur target ukuran (default di bawah 1 MB) dan level awal. Klik **Kompres**.'],
+                    ['title' => 'Unduh', 'body' => 'Hasil menyebutkan berapa gambar yang diperkecil dan ukurannya. Buka dokumen di Word untuk memeriksa, lalu kirim. '.$unduh],
+                ],
+                'tips' => [
+                    'Dokumen tanpa gambar tidak bisa diperkecil; ukurannya berasal dari teks atau font.',
+                    'Bila target tidak tercapai, ubah dokumen ke PDF lalu pakai Kompres PDF.',
+                ],
+            ],
+            'office-ke-pdf' => [
+                'intro' => 'Mengubah Word, Excel, atau PowerPoint menjadi PDF. Dokumen ditampilkan lalu disimpan lewat jendela cetak browser, sehingga teks tetap tajam dan bisa dicari.',
+                'steps' => [
+                    ['title' => 'Pilih dokumen', 'body' => 'Seret file DOCX, XLSX, atau PPTX ke kotak unggah.'],
+                    ['title' => 'Atur kertas', 'body' => 'Pilih ukuran kertas dan orientasi. Untuk Excel, biarkan **Muatkan lebar tabel ke halaman** tercentang agar tabel tidak terpotong. Klik **Konversi**.'],
+                    ['title' => 'Simpan sebagai PDF', 'body' => 'Periksa pratinjau, lalu klik **Simpan sebagai PDF**. Pada jendela cetak, pilih tujuan **Simpan sebagai PDF / Save as PDF**, biarkan margin "Default", lalu simpan.'],
+                ],
+                'tips' => [
+                    'Tata letak yang rumit (kolom koran, text box mengambang) bisa sedikit bergeser; periksa pratinjau sebelum menyimpan.',
+                    'Di HP, gunakan menu Bagikan → Cetak → Simpan PDF bila jendela cetak berbeda.',
+                ],
+            ],
+            'pdf-ke-word' => [
+                'intro' => 'Mengambil teks dan paragraf dari PDF menjadi dokumen Word yang bisa diedit. PDF hasil scan otomatis dibaca dengan OCR.',
+                'steps' => [
+                    ['title' => 'Pilih PDF', 'body' => 'Seret satu PDF ke kotak unggah.'],
+                    ['title' => 'Pilih bahasa OCR', 'body' => 'Bahasa hanya dipakai bila PDF berupa scan. Pilih Indonesia + Inggris untuk dokumen campuran. Klik **Ubah ke Word**.'],
+                    ['title' => 'Unduh DOCX', 'body' => 'Klik **Unduh**, buka di Word, lalu rapikan bagian yang perlu. '.$unduh],
+                ],
+                'tips' => [
+                    'Hasil terbaik untuk dokumen berparagraf biasa. Tabel dan kolom kompleks mungkin perlu dirapikan manual.',
+                ],
+            ],
+            'gambar-ke-pdf' => [
+                'intro' => 'Menggabungkan beberapa foto atau scan (JPG, PNG, WebP) menjadi satu PDF, misalnya foto halaman ijazah.',
+                'steps' => [
+                    ['title' => 'Pilih gambar', 'body' => 'Seret semua gambar sekaligus ke kotak unggah.'],
+                    ['title' => 'Urutkan dan atur halaman', 'body' => 'Seret thumbnail untuk mengubah urutan; klik tanda silang untuk membuang gambar. Pilih ukuran kertas, orientasi, dan margin. Klik **Buat PDF**.'],
+                    ['title' => 'Unduh PDF', 'body' => 'Klik **Unduh**. Bila ukurannya masih besar, lanjutkan dengan Kompres PDF.'],
+                ],
+                'tips' => ['Orientasi "Otomatis" mengikuti bentuk tiap gambar (tegak atau mendatar).'],
+            ],
+            'pdf-ke-gambar' => [
+                'intro' => 'Mengubah setiap halaman PDF menjadi gambar JPG atau PNG.',
+                'steps' => [
+                    ['title' => 'Pilih PDF', 'body' => 'Seret satu PDF ke kotak unggah.'],
+                    ['title' => 'Atur format dan resolusi', 'body' => 'Pilih JPG (lebih kecil) atau PNG (paling tajam), resolusi (150 dpi cukup untuk layar, 300 dpi untuk cetak), dan halaman yang diinginkan, mis. `1-3, 5`. Kosongkan untuk semua halaman. Klik **Ubah ke gambar**.'],
+                    ['title' => 'Unduh gambar', 'body' => 'Setiap halaman menjadi satu file. '.$unduh],
+                ],
+                'tips' => [],
+            ],
+            'pdf-ke-excel' => [
+                'intro' => 'Mengambil tabel dari PDF ke lembar Excel. Kolom dikenali dari posisi teks.',
+                'steps' => [
+                    ['title' => 'Pilih PDF', 'body' => 'Seret PDF yang berisi tabel ke kotak unggah.'],
+                    ['title' => 'Atur susunan', 'body' => 'Pilih satu sheet per halaman atau semua di satu sheet, dan isi halaman bila hanya sebagian yang berisi tabel. Klik **Ubah ke Excel**.'],
+                    ['title' => 'Unduh XLSX', 'body' => 'Klik **Unduh** dan periksa kolomnya di Excel.'],
+                ],
+                'tips' => ['Paling akurat untuk tabel yang rapi (laporan, rekap). PDF hasil scan perlu di-OCR dulu.'],
+            ],
+            'pdf-ke-powerpoint' => [
+                'intro' => 'Mengubah setiap halaman PDF menjadi satu slide PowerPoint dengan tampilan persis seperti PDF.',
+                'steps' => [
+                    ['title' => 'Pilih PDF', 'body' => 'Seret satu PDF ke kotak unggah.'],
+                    ['title' => 'Pilih resolusi', 'body' => 'Pilih resolusi gambar slide: Ringan untuk berbagi, lebih tinggi untuk layar besar. Klik **Ubah ke PowerPoint**.'],
+                    ['title' => 'Unduh PPTX', 'body' => 'Klik **Unduh** lalu buka di PowerPoint.'],
+                ],
+                'tips' => ['Isi slide berupa gambar halaman, sehingga teksnya tidak bisa diedit langsung.'],
+            ],
+            'ocr' => [
+                'intro' => 'Membaca tulisan dari scan atau foto (bahasa Indonesia dan Inggris) menjadi PDF yang bisa dicari, dokumen Word, atau teks biasa.',
+                'steps' => [
+                    ['title' => 'Pilih scan atau foto', 'body' => 'Seret PDF hasil scan atau foto JPG/PNG ke kotak unggah.'],
+                    ['title' => 'Pilih bahasa dan hasil', 'body' => 'Pilih bahasa dokumen dan bentuk hasil: **PDF searchable** (tampilan asli tetap, teks bisa dicari dan disalin), **Word**, atau **TXT**. Biarkan praproses aktif agar halaman miring diluruskan. Klik **Jalankan OCR**.'],
+                    ['title' => 'Periksa dan unduh', 'body' => 'Hasil menampilkan tingkat keyakinan OCR. Bila rendah, periksa ulang angka dan nama penting. '.$unduh],
+                ],
+                'tips' => [
+                    'Pemakaian pertama mengunduh data bahasa (sekali saja, lalu tersimpan).',
+                    'Foto yang terang, lurus, dan tidak buram memberi hasil terbaik. Tulisan tangan belum didukung.',
+                ],
+            ],
+            'gabung-pdf' => [
+                'intro' => 'Menyatukan beberapa PDF menjadi satu, sekaligus memilih dan mengurutkan halaman.',
+                'steps' => [
+                    ['title' => 'Pilih dua PDF atau lebih', 'body' => 'Seret semua PDF yang ingin digabung ke kotak unggah.'],
+                    ['title' => 'Atur halaman', 'body' => 'Semua halaman tampil sebagai thumbnail. Seret thumbnail untuk mengubah urutan, klik untuk memilih atau membuang halaman. Klik **Gabungkan**.'],
+                    ['title' => 'Unduh PDF gabungan', 'body' => 'Klik **Unduh**.'],
+                ],
+                'tips' => [],
+            ],
+            'pisah-pdf' => [
+                'intro' => 'Mengambil halaman tertentu dari PDF atau memecahnya menjadi beberapa file.',
+                'steps' => [
+                    ['title' => 'Pilih PDF', 'body' => 'Seret satu PDF ke kotak unggah.'],
+                    ['title' => 'Pilih halaman dan cara pisah', 'body' => 'Klik thumbnail atau ketik halaman, mis. `1-3, 5`. Pilih hasil: satu PDF berisi halaman terpilih, setiap halaman jadi file terpisah, atau pecah tiap N halaman. Klik **Pisahkan**.'],
+                    ['title' => 'Unduh', 'body' => $unduh],
+                ],
+                'tips' => [],
+            ],
+            'putar-pdf' => [
+                'intro' => 'Memutar halaman PDF yang terbalik atau miring 90°.',
+                'steps' => [
+                    ['title' => 'Pilih PDF', 'body' => 'Seret satu PDF ke kotak unggah.'],
+                    ['title' => 'Putar halaman', 'body' => 'Pakai tombol putar untuk semua halaman, atau klik thumbnail untuk memutar satu halaman saja. Klik **Simpan putaran**.'],
+                    ['title' => 'Unduh', 'body' => 'Klik **Unduh**.'],
+                ],
+                'tips' => [],
+            ],
+            'watermark-pdf' => [
+                'intro' => 'Menambahkan teks watermark seperti "SALINAN" atau "Hanya untuk pendaftaran" di setiap halaman, agar dokumen tidak disalahgunakan.',
+                'steps' => [
+                    ['title' => 'Pilih PDF', 'body' => 'Seret satu atau beberapa PDF ke kotak unggah.'],
+                    ['title' => 'Tulis watermark', 'body' => 'Isi teks watermark, lalu atur posisi, transparansi, warna, dan ukuran huruf. Klik **Tambahkan watermark**.'],
+                    ['title' => 'Unduh', 'body' => 'Periksa hasil, lalu klik **Unduh**.'],
+                ],
+                'tips' => ['Untuk salinan KTP, tulis tujuan dan tanggal, mis. "Hanya untuk pendaftaran PT Contoh, 12/2026".'],
+            ],
+            'nomor-halaman' => [
+                'intro' => 'Menambahkan nomor halaman ke PDF.',
+                'steps' => [
+                    ['title' => 'Pilih PDF', 'body' => 'Seret satu atau beberapa PDF ke kotak unggah.'],
+                    ['title' => 'Atur nomor', 'body' => 'Pilih posisi, format (mis. "1" atau "Halaman 1 dari 5"), nomor awal, ukuran huruf, dan jarak dari tepi. Centang lewati halaman pertama bila ada sampul. Klik **Tambahkan nomor**.'],
+                    ['title' => 'Unduh', 'body' => 'Klik **Unduh**.'],
+                ],
+                'tips' => [],
+            ],
+            'kunci-pdf' => [
+                'intro' => 'Melindungi PDF dengan password agar tidak bisa dibuka sembarang orang.',
+                'steps' => [
+                    ['title' => 'Pilih PDF', 'body' => 'Seret satu PDF ke kotak unggah.'],
+                    ['title' => 'Buat password', 'body' => 'Isi password dan ulangi sekali lagi. Atur izin: boleh dicetak, boleh menyalin teks, atau boleh mengedit. Klik **Kunci PDF**.'],
+                    ['title' => 'Unduh', 'body' => 'Klik **Unduh** dan simpan password di tempat aman; password yang lupa tidak bisa dipulihkan.'],
+                ],
+                'tips' => ['Kirim password lewat jalur berbeda dari file-nya (mis. file lewat email, password lewat chat).'],
+            ],
+        ];
+    }
+}

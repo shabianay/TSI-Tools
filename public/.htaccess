@@ -1,0 +1,90 @@
+# MIME type yang benar untuk WebAssembly dan modul JS (wajib untuk pemrosesan di browser).
+<IfModule mod_mime.c>
+    AddType application/wasm .wasm
+    AddType text/javascript .mjs
+    AddType application/gzip .gz
+</IfModule>
+
+# Jangan biarkan server mengompres ulang file .gz (data bahasa OCR & file pra-kompres).
+<IfModule mod_deflate.c>
+    SetEnvIfNoCase Request_URI \.gz$ no-gzip dont-vary
+    # Halaman, CSS, JS kecil dikompres on-the-fly (murah). File mesin besar memakai versi .gz siap pakai.
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml application/xml text/plain
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Hasil build: nama file mengandung hash, aman disimpan 1 tahun.
+    <If "%{REQUEST_URI} =~ m#^/build/assets/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+    # Mesin pemroses, gambar, font: 30 hari (browser & Cloudflare).
+    <If "%{REQUEST_URI} =~ m#^/(vendor|img|fonts|brand)/#">
+        Header set Cache-Control "public, max-age=2592000"
+    </If>
+
+    # File mesin pra-kompres (gs.wasm.gz dll.): kirim apa adanya dengan Content-Encoding gzip,
+    # jadi server tidak memakai CPU untuk mengompres 15 MB setiap kali diunduh.
+    <FilesMatch "\.wasm\.gz$">
+        ForceType application/wasm
+        Header set Content-Encoding gzip
+        Header append Vary Accept-Encoding
+    </FilesMatch>
+    <FilesMatch "\.js\.gz$">
+        ForceType text/javascript
+        Header set Content-Encoding gzip
+        Header append Vary Accept-Encoding
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Paksa HTTPS (PRD: HTTPS wajib). Matikan baris ini hanya untuk pengujian lokal tanpa SSL.
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # File mesin besar: pakai versi .gz siap pakai bila browser mendukung gzip
+    RewriteCond %{HTTP:Accept-Encoding} gzip
+    RewriteCond %{REQUEST_FILENAME}.gz -f
+    RewriteRule ^(vendor/.+\.(wasm|js))$ $1.gz [L,E=no-gzip:1]
+
+    # Halaman publik statis (public/page-cache) untuk pengunjung — dilayani tanpa PHP.
+    # Pengelola (cookie tsi_admin) dan request dengan query string tetap ke Laravel.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{QUERY_STRING} ^$
+    RewriteCond %{HTTP_COOKIE} !(^|;\s*)tsi_admin=
+    RewriteCond %{DOCUMENT_ROOT}/page-cache/index.html -f
+    RewriteRule ^$ page-cache/index.html [L]
+
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{QUERY_STRING} ^$
+    RewriteCond %{HTTP_COOKIE} !(^|;\s*)tsi_admin=
+    RewriteCond %{DOCUMENT_ROOT}/page-cache/$1.html -f
+    RewriteRule ^([a-z0-9-]+(?:/[a-z0-9-]+)*)$ page-cache/$1.html [L]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
