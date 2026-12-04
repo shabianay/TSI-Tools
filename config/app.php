@@ -83,7 +83,15 @@ return [
     // Catat pemakaian alat oleh pengunjung di Riwayat (1 request kecil per pemakaian). false = tidak dicatat.
     'guest_task_log' => in_array(env('GUEST_TASK_LOG'), [null, ''], true) ? true : (bool) env('GUEST_TASK_LOG'),
 
-    'admin_path' => trim(env('ADMIN_PATH', 'kelola'), '/'),
+    // Kosong atau bentrok dengan alamat publik → "kelola" (setup-server.sh mengisi alamat acak di server).
+    'admin_path' => (function () {
+        $path = trim((string) env('ADMIN_PATH', ''), '/');
+        $reserved = ['', 'alat', 'panduan', 'riwayat', 'catat', 'keluar', 'sitemap.xml', 'robots.txt', 'up',
+            'build', 'vendor', 'img', 'fonts', 'brand', 'workers', 'page-cache'];
+        $first = strtolower(explode('/', $path)[0]);
+
+        return in_array($first, $reserved, true) || ! preg_match('#^[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*$#', $path) ? 'kelola' : $path;
+    })(),
 
     /*
     |--------------------------------------------------------------------------

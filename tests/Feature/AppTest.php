@@ -306,4 +306,21 @@ class AppTest extends TestCase
         $this->assertSame([false, true], $read(['APP_ENV' => 'local', 'PAGE_CACHE' => '', 'GUEST_TASK_LOG' => '']));
         $this->assertSame([false, false], $read(['APP_ENV' => 'production', 'PAGE_CACHE' => 'false', 'GUEST_TASK_LOG' => 'false']));
     }
+
+    public function test_alamat_admin_kosong_atau_bentrok_tidak_menimpa_halaman_publik(): void
+    {
+        $read = function (string $value) {
+            $old = [$_SERVER['ADMIN_PATH'] ?? null, $_ENV['ADMIN_PATH'] ?? null];
+            $_SERVER['ADMIN_PATH'] = $_ENV['ADMIN_PATH'] = $value;
+            $path = (require config_path('app.php'))['admin_path'];
+            [$_SERVER['ADMIN_PATH'], $_ENV['ADMIN_PATH']] = $old;
+
+            return $path;
+        };
+
+        foreach (['', '/', 'alat', 'panduan/x', 'riwayat', 'catat', '../x', 'a b'] as $bad) {
+            $this->assertSame('kelola', $read($bad), "ADMIN_PATH='{$bad}'");
+        }
+        $this->assertSame('kelola-abc123', $read('/kelola-abc123/'));
+    }
 }
