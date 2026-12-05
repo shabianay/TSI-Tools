@@ -243,17 +243,31 @@ class Guide
                 ],
                 'tips' => ['Mode Teks tidak bisa membaca PDF hasil scan. Jalankan **OCR** dulu, atau pakai mode Tampilan.'],
             ],
+            'ganti-background-foto' => [
+                'intro' => 'Mengganti latar foto menjadi merah, biru, putih, warna lain, atau transparan, misalnya untuk pas foto CPNS, sekolah, dan instansi. Orang dipisahkan dari latar oleh AI yang berjalan di perangkat ini; foto tidak diunggah.',
+                'steps' => [
+                    ['title' => 'Pilih foto', 'body' => 'Seret satu atau beberapa foto (JPG, PNG, WebP, atau HEIC dari iPhone). Hasil terbaik: setengah badan, wajah menghadap depan, latar tidak ramai.'],
+                    ['title' => 'Pilih warna latar', 'body' => 'Pilih **Merah**, **Biru**, atau **Putih**. **Warna lain** membuka pemilih warna. **Transparan** menghapus latar dan menyimpan PNG. Klik **Ganti latar**. Pemakaian pertama mengunduh model AI ±10 MB sekali saja.'],
+                    ['title' => 'Periksa dan unduh', 'body' => 'Periksa tepi rambut dan bahu di pratinjau, lalu klik **Unduh**. Untuk ukuran 3×4 atau 4×6 cm, lanjutkan ke **Pas Foto & Ubah Ukuran**.'],
+                ],
+                'tips' => [
+                    'Foto dengan latar polos dan cahaya rata memberi tepi paling rapi.',
+                    'Rambut yang sangat tipis atau benda yang dipegang kadang ikut terpotong; coba foto lain bila hasilnya kurang pas.',
+                    'Pemrosesan memakai memori cukup besar. Di HP lama, tutup aplikasi lain bila proses terasa lambat.',
+                ],
+            ],
             'ubah-ukuran-foto' => [
                 'intro' => 'Membuat pas foto ukuran 2×3, 3×4, atau 4×6 cm, atau mengubah ukuran foto ke piksel dan batas KB tertentu untuk formulir online.',
                 'steps' => [
                     ['title' => 'Pilih foto', 'body' => 'Seret satu foto (JPG, PNG, WebP, atau HEIC dari iPhone).'],
                     ['title' => 'Atur potongan', 'body' => 'Geser kotak ke wajah, lalu tarik titik di sudut kanan bawah untuk mengatur besar potongan. Sisakan sedikit ruang di atas kepala. Klik **Putar** bila foto miring.'],
-                    ['title' => 'Pilih ukuran & batas file', 'body' => 'Pilih **Pas foto** dan ukurannya (mis. 3 × 4 cm), atau **Ukuran bebas** dan isi lebar/tinggi piksel. Bila portal membatasi ukuran (mis. maksimal 200 KB), isi **Ukuran file maksimal**. Klik **Buat foto**.'],
+                    ['title' => 'Pilih ukuran & batas file', 'body' => 'Pilih **Pas foto** dan ukurannya (mis. 3 × 4 cm), atau **Ukuran bebas** dan isi lebar/tinggi piksel. Bila latar harus merah/biru/putih, pilih di **Warna latar**. Bila portal membatasi ukuran (mis. maksimal 200 KB), isi **Ukuran file maksimal**. Klik **Buat foto**.'],
                     ['title' => 'Unduh', 'body' => 'Unduh foto. Untuk pas foto tersedia juga **lembar cetak 4R** berisi beberapa foto, siap dicetak di studio foto.'],
                 ],
                 'tips' => [
                     'Pas foto dibuat pada 300 dpi, standar cetak foto.',
-                    'Latar foto tidak diganti otomatis. Untuk latar merah/biru, foto di depan dinding berwarna polos.',
+                    'Warna latar diganti oleh AI di perangkat ini; pemakaian pertama mengunduh model ±10 MB sekali. Periksa tepi rambut pada hasilnya.',
+                    'Untuk mengganti latar tanpa memotong ukuran, pakai alat Ganti Background Foto.',
                 ],
             ],
             'ktp-satu-halaman' => [

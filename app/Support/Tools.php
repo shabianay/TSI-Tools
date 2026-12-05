@@ -118,8 +118,13 @@ class Tools
             ],
             'ubah-ukuran-foto' => [
                 'name' => 'Pas Foto & Ubah Ukuran',
-                'desc' => 'Pas foto 2×3, 3×4, 4×6 dengan lembar cetak, atau ubah ukuran piksel dan batas KB.',
+                'desc' => 'Pas foto 2×3, 3×4, 4×6 dengan lembar cetak dan ganti warna latar, atau ubah ukuran piksel dan batas KB.',
                 'group' => 'foto', 'priority' => 'P1', 'icon' => 'crop',
+            ],
+            'ganti-background-foto' => [
+                'name' => 'Ganti Background Foto',
+                'desc' => 'Ganti latar foto jadi merah, biru, putih, atau transparan dengan AI, langsung di perangkat.',
+                'group' => 'foto', 'priority' => 'P1', 'icon' => 'person',
             ],
             'ktp-satu-halaman' => [
                 'name' => 'KTP Bolak-balik 1 Halaman',

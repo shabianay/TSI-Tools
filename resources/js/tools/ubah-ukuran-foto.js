@@ -3,6 +3,8 @@ import { el, seg, field, baseName, formatBytes } from '../core/util.js';
 import { decodeImage } from '../core/image.js';
 import { cropper, renderCrop } from '../core/cropper.js';
 import { encodeCanvas, withJpegDpi } from '../core/encode.js';
+// segment.js kecil; mesin AI (onnxruntime + model) baru diunduh saat latar diganti
+import { BG_COLORS, replaceBackground, segmenter } from '../core/segment.js';
 
 const DPI = 300;
 const CM = DPI / 2.54;
@@ -100,6 +102,8 @@ export default function (root) {
                         el('option', { value: '4x6' }, '4 × 6 cm'),
                         el('option', { value: '3.5x4.5' }, '3,5 × 4,5 cm (paspor/visa)'),
                     ), 'Dicetak pada 300 dpi, mis. 3 × 4 cm = 354 × 472 piksel.'),
+                    field('Warna latar', seg('bg', [['asli', 'Asli'], ...Object.entries(BG_COLORS).map(([k, v]) => [k, v.label])], 'asli'),
+                        'Ganti latar dengan AI di perangkat ini (unduh model ±10 MB sekali).'),
                     el('label check self-end pb-2', el('input', { type: 'checkbox', name: 'sheet', checked: true }),
                         el('span', 'Juga buat lembar cetak 4R (10,2 × 15,2 cm) berisi beberapa foto')),
                 ),
@@ -134,9 +138,16 @@ export default function (root) {
             if (opts.mode === 'pas') {
                 const [wcm, hcm] = SIZES[opts.size] || SIZES['3x4'];
                 canvas = renderCrop(crop, wcm * CM, hcm * CM);
+                if (opts.bg && opts.bg !== 'asli' && BG_COLORS[opts.bg]) {
+                    await segmenter((f) => progress(0.2 + f * 0.3, `Mengunduh model AI (sekali saja)… ${Math.round(f * 100)}%`));
+                    progress(0.5, 'Mengganti latar…');
+                    const replaced = await replaceBackground(canvas, BG_COLORS[opts.bg].hex);
+                    canvas.width = 0;
+                    canvas = replaced;
+                }
                 fmt = 'jpg';
                 name = `${baseName(file.name)}-pasfoto-${opts.size}.jpg`;
-                desc = `${String(wcm).replace('.', ',')} × ${String(hcm).replace('.', ',')} cm · ${canvas.width}×${canvas.height} px · 300 dpi.`;
+                desc = `${String(wcm).replace('.', ',')} × ${String(hcm).replace('.', ',')} cm · ${canvas.width}×${canvas.height} px · 300 dpi${opts.bg && opts.bg !== 'asli' ? ` · latar ${BG_COLORS[opts.bg]?.label.toLowerCase()}` : ''}.`;
             } else {
                 const ar = r.w / r.h;
                 let w = opts.width || Math.round(opts.height * ar);

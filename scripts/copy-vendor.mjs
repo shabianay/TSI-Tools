@@ -35,6 +35,15 @@ for (const f of readdirSync(join(nm, 'tesseract.js-core'))) {
 copy('@tesseract.js-data/ind/4.0.0_best_int/ind.traineddata.gz', 'tesseract/lang/ind.traineddata.gz');
 copy('@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz', 'tesseract/lang/eng.traineddata.gz');
 
+// Pemisah latar foto: onnxruntime-web (MIT) + model MODNet (Apache-2.0, lihat resources/models/modnet)
+copy('onnxruntime-web/dist/ort-wasm-simd-threaded.wasm', 'ort/ort-wasm-simd-threaded.wasm');
+copy('onnxruntime-web/dist/ort-wasm-simd-threaded.mjs', 'ort/ort-wasm-simd-threaded.mjs');
+cpSync(join(root, 'resources/models/onnxruntime-web/LICENSE'), join(out, 'ort/LICENSE'));
+mkdirSync(join(out, 'modnet'), { recursive: true });
+// Ekstensi .bin: ikut di-cache Cloudflare (.onnx tidak), jadi hosting tidak mengirim 6,6 MB berulang kali
+cpSync(join(root, 'resources/models/modnet/modnet-quantized.onnx'), join(out, 'modnet/modnet.bin'));
+cpSync(join(root, 'resources/models/modnet/LICENSE'), join(out, 'modnet/LICENSE'));
+
 // Versi .gz siap pakai untuk file besar: Apache mengirimnya langsung (lihat public/.htaccess),
 // jadi hosting tidak memakai CPU untuk mengompres ±15 MB setiap kali ada pengunjung baru.
 let saved = 0;

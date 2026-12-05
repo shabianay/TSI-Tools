@@ -84,6 +84,7 @@ Tidak perlu Docker, Redis, Node, atau akses root di server.
 - **Perbaiki PDF** menulis ulang file lewat Ghostscript (cadangan: pdf-lib) dan melaporkan jumlah halaman yang terpulihkan.
 - **Bandingkan PDF**: mode Teks (diff kata, laporan HTML) dan Tampilan (beda piksel per halaman, laporan PDF).
 - **Pas Foto & KTP 1 Halaman** dicetak pada 300 dpi; ukuran kartu ID-1 85,6 × 54 mm.
+- **Ganti Background Foto** (dan pilihan latar di Pas Foto): model MODNet (portrait matting) lewat onnxruntime-web, di perangkat. Model ±6,6 MB + mesin ±3,8 MB (gzip) diunduh sekali dari `public/vendor`. Tepi rambut dibersihkan dari warna latar lama; potongan kecil terpisah dibuang.
 - **HEIC**: dekoder bawaan browser bila ada (Safari), selain itu libheif WASM (±0,8 MB gzip) yang dimuat saat dibutuhkan.
 - Batas ukuran file mengikuti RAM perangkat; aplikasi memberi peringatan untuk file besar.
 
@@ -93,7 +94,7 @@ Ghostscript WebAssembly berlisensi **AGPL-3.0**. Untuk pemakaian pribadi tidak m
 kewajiban AGPL (menyediakan kode sumber) bila website dibuka untuk orang lain.
 Pustaka lain: pdf-lib (MIT), PDF.js (Apache-2.0), Tesseract.js (Apache-2.0), docx (MIT),
 docx-preview (Apache-2.0), ExcelJS (MIT), PptxGenJS (MIT), JSZip (MIT/GPLv3), SortableJS (MIT).
-jsdiff (BSD-3-Clause, Bandingkan PDF), heic-to (LGPL-3.0, berisi libheif; dipakai tanpa modifikasi dan
+onnxruntime-web (MIT) dan model MODNet (Apache-2.0, `resources/models/modnet`) untuk Ganti Background Foto, jsdiff (BSD-3-Clause, Bandingkan PDF), heic-to (LGPL-3.0, berisi libheif; dipakai tanpa modifikasi dan
 dimuat terpisah hanya di alat yang membaca HEIC).
 
 ## Panduan pemakaian

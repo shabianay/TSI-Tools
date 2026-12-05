@@ -23,6 +23,7 @@
         "exceljs": "^4.4.0",
         "heic-to": "^1.6.7",
         "jszip": "^3.10.2",
+        "onnxruntime-web": "^1.31.1",
         "pdf-lib": "^1.17.1",
         "pdfjs-dist": "^6.5.438",
         "pptxgenjs": "^4.0.1",
