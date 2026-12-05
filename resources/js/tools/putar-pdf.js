@@ -1,4 +1,4 @@
-import { mountTool } from '../core/shell.js';
+import { mountTool, UserError } from '../core/shell.js';
 import { el, baseName, MIME } from '../core/util.js';
 import { pageGrid } from '../core/page-grid.js';
 import { pdfTools, toBuffer } from '../core/pdf-worker-client.js';
@@ -28,6 +28,13 @@ export default function (root) {
 
         options: () => el('p text-sm text-muted', 'Putaran disimpan sebagai atribut halaman — isi halaman tidak dirender ulang, jadi kualitas tetap.'),
 
+        validate(files, opts, api) {
+            const turned = (api.state.grid?.pages || []).some((p) => ((p.rotate || 0) % 360 + 360) % 360 !== 0);
+            if (!turned) {
+                throw new UserError('Belum ada halaman yang diputar. Klik tombol putar di thumbnail halaman, atau pakai "Putar semua", lalu simpan.');
+            }
+        },
+
         async run({ file, progress, api }) {
             const grid = api.state.grid;
             const pages = grid.pages.map((p) => ({ src: 0, index: p.index, rotate: p.rotate }));
@@ -36,7 +43,7 @@ export default function (root) {
                 transfer: [buf],
                 onProgress: (f) => progress(f, 'Memutar halaman…'),
             });
-            const n = pages.filter((p) => p.rotate).length;
+            const n = pages.filter((p) => ((p.rotate || 0) % 360 + 360) % 360 !== 0).length;
             return [{ blob: new Blob([out], { type: MIME.pdf }), name: `${baseName(file.name)}-diputar.pdf`, note: `${n} halaman diputar.` }];
         },
     });
