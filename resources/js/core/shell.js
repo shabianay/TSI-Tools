@@ -256,6 +256,17 @@ export function mountTool(root, cfg) {
         if (running || !api.files.length) return;
         hideError();
         clearResults();
+
+        // Tunggu file selesai dibaca (thumbnail halaman, foto HEIC) sebelum memeriksa isian
+        running = true;
+        runBtn.disabled = true;
+        const label = runBtn.textContent;
+        runBtn.textContent = 'Menyiapkan file…';
+        const ready = await workspaceReady;
+        runBtn.textContent = label;
+        running = false;
+        runBtn.disabled = false;
+        if (!ready) return; // error membaca file sudah ditampilkan
         let opts;
         try {
             opts = formValues(optionsForm);
@@ -271,15 +282,6 @@ export function mountTool(root, cfg) {
         progressCard.classList.remove('hidden');
         progress(0, 'Menyiapkan…');
         const t0 = performance.now();
-
-        if (!(await workspaceReady)) {
-            // Error membaca file sudah ditampilkan oleh workspace
-            running = false;
-            runBtn.disabled = false;
-            resetBtn.disabled = false;
-            progressCard.classList.add('hidden');
-            return;
-        }
 
         if (cfg.batch && api.files.length > 1) {
             // Proses massal: file diproses bergiliran, kegagalan satu file tidak menghentikan yang lain
