@@ -74,18 +74,22 @@ export default function (root) {
                     el('button btn-ghost btn-sm', { type: 'button', onclick: () => api.state.crop.rotate(90) }, '↻ Putar kanan'),
                     el('button btn-ghost btn-sm', { type: 'button', onclick: () => api.state.crop.reset() }, 'Atur ulang kotak'),
                 ));
-            api.state.crop = cropper(holder, bmp, { aspect: aspectOf({ mode: 'pas', size: '3x4' }), label: 'Area foto' });
+            // Pakai pilihan ukuran saat ini (bisa sudah diubah selagi foto dimuat)
+            const aspect = 'aspect' in api.state ? api.state.aspect : aspectOf({ mode: 'pas', size: '3x4' });
+            api.state.crop = cropper(holder, bmp, { aspect, label: 'Area foto' });
             api.state.src = { w: bmp.width, h: bmp.height };
             bmp.close?.();
         },
 
         options(api) {
+            delete api.state.aspect; // form baru = kembali ke pilihan bawaan (pas foto 3 × 4)
             const syncAspect = (form) => {
                 const mode = form.querySelector('input[name=mode]:checked')?.value;
                 const size = form.querySelector('select[name=size]')?.value;
                 form.querySelector('[data-pas]').classList.toggle('hidden', mode !== 'pas');
                 form.querySelector('[data-bebas]').classList.toggle('hidden', mode !== 'bebas');
-                api.state.crop?.setAspect(aspectOf({ mode, size }));
+                api.state.aspect = aspectOf({ mode, size });
+                api.state.crop?.setAspect(api.state.aspect);
             };
             const node = el('div space-y-5',
                 field('Jenis', seg('mode', [['pas', 'Pas foto'], ['bebas', 'Ukuran bebas']], 'pas')),

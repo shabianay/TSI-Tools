@@ -39,6 +39,7 @@ export function mountTool(root, cfg) {
     };
 
     let running = false;
+    let workspaceReady = Promise.resolve(true);
     let results = [];
 
     root.innerHTML = '';
@@ -217,14 +218,21 @@ export function mountTool(root, cfg) {
         workspace.innerHTML = '';
         workspace.classList.toggle('hidden', !has || !cfg.workspace);
         renderOptions();
-        if (has && cfg.workspace) {
-            try {
-                await cfg.workspace(workspace, api);
-            } catch (err) {
-                console.error(err);
-                showError(friendlyError(err));
-            }
-        }
+        // Workspace bisa lama (mis. pembaca HEIC diunduh dulu); tombol proses menunggu sampai siap
+        const ready = has && cfg.workspace
+            ? (async () => {
+                try {
+                    await cfg.workspace(workspace, api);
+                    return true;
+                } catch (err) {
+                    console.error(err);
+                    showError(friendlyError(err));
+                    return false;
+                }
+            })()
+            : Promise.resolve(true);
+        workspaceReady = ready;
+        await ready;
     }
 
     function renderOptions() {
@@ -263,6 +271,15 @@ export function mountTool(root, cfg) {
         progressCard.classList.remove('hidden');
         progress(0, 'Menyiapkan…');
         const t0 = performance.now();
+
+        if (!(await workspaceReady)) {
+            // Error membaca file sudah ditampilkan oleh workspace
+            running = false;
+            runBtn.disabled = false;
+            resetBtn.disabled = false;
+            progressCard.classList.add('hidden');
+            return;
+        }
 
         if (cfg.batch && api.files.length > 1) {
             // Proses massal: file diproses bergiliran, kegagalan satu file tidak menghentikan yang lain
