@@ -209,6 +209,18 @@ class Guide
                 ],
                 'tips' => ['Kirim password lewat jalur berbeda dari file-nya (mis. file lewat email, password lewat chat).'],
             ],
+            'buka-kunci-pdf' => [
+                'intro' => 'Menghapus password dan batasan (tidak boleh dicetak, disalin, atau diedit) dari PDF milik Anda, sehingga file bisa dibuka dan diolah tanpa password lagi.',
+                'steps' => [
+                    ['title' => 'Pilih PDF', 'body' => 'Seret PDF yang terkunci ke kotak unggah.'],
+                    ['title' => 'Isi password', 'body' => 'Isi password untuk membuka PDF. Bila PDF bisa dibuka tanpa password dan hanya dibatasi (tidak bisa dicetak/disalin), kosongkan saja. Klik **Buka kunci**.'],
+                    ['title' => 'Unduh', 'body' => 'Klik **Unduh**. Hasilnya PDF biasa tanpa password dan tanpa batasan.'],
+                ],
+                'tips' => [
+                    'Password tidak bisa ditebak atau dibobol oleh alat ini: tanpa password yang benar, PDF yang perlu password untuk dibuka tetap terkunci.',
+                    'Hasil tanpa password bisa dibuka siapa pun. Simpan atau kirim dengan hati-hati, atau kunci lagi dengan **Kunci PDF**.',
+                ],
+            ],
         ];
     }
 }

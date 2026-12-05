@@ -43,7 +43,7 @@ export async function openPdf(bytes, { password } = {}) {
         task.destroy?.();
         if (err?.name === 'PasswordException') {
             throw new UserError('PDF ini dilindungi password.', {
-                hint: 'Buka kunci PDF terlebih dahulu (mis. dengan pembaca PDF yang Anda punya), lalu coba lagi.',
+                hint: 'Buka kuncinya dulu dengan alat Buka PDF Terkunci, lalu coba lagi.',
             });
         }
         if (err?.name === 'InvalidPDFException' || err?.name === 'FormatError') {

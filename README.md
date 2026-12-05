@@ -79,6 +79,7 @@ Tidak perlu Docker, Redis, Node, atau akses root di server.
 - **PDF → Word** mengutamakan teks & paragraf; multi-kolom, tabel, dan posisi gambar bisa bergeser.
 - **OCR**: teks cetak saja (tulisan tangan di luar MVP). Diproses per halaman agar hemat memori.
 - **Kunci PDF** memakai enkripsi standar PDF RC4 128-bit (Ghostscript 9.56).
+- **Buka PDF Terkunci** menulis ulang PDF tanpa enkripsi (RC4, AES-128, AES-256). PDF yang perlu password untuk dibuka hanya bisa dibuka dengan password yang benar (tidak ada penebakan); batasan cetak/salin bisa dihapus tanpa password.
 - Batas ukuran file mengikuti RAM perangkat; aplikasi memberi peringatan untuk file besar.
 
 ## Lisensi pihak ketiga

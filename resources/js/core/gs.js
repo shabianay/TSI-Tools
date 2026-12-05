@@ -128,6 +128,22 @@ export function compressArgs(levelOrSetting) {
     ];
 }
 
+/** Tulis ulang PDF tanpa enkripsi. Password hanya dipakai Ghostscript untuk membaca file masukan. */
+export function decryptArgs(password) {
+    return [
+        '-sDEVICE=pdfwrite',
+        '-dCompatibilityLevel=1.5',
+        '-dNOPAUSE',
+        '-dBATCH',
+        '-dSAFER',
+        '-dPreserveAnnots=true',
+        '-dPassThroughJPEGImages=true',
+        ...(password ? [`-sPDFPassword=${password}`] : []),
+        '-sOutputFile=/out.pdf',
+        '/in.pdf',
+    ];
+}
+
 export function encryptArgs({ userPassword, ownerPassword, allowPrint = true, allowCopy = false, allowEdit = false }) {
     // Bit izin PDF (R3): 3=print, 4=modify, 5=copy, 6=annot, 9=fill, 10=extract, 11=assemble, 12=print hi-res
     let p = -3904; // semua bit izin mati (0xFFFFF0C0)

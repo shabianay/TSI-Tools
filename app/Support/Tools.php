@@ -100,6 +100,11 @@ class Tools
                 'desc' => 'Lindungi PDF dengan password.',
                 'group' => 'edit', 'priority' => 'P1', 'icon' => 'lock',
             ],
+            'buka-kunci-pdf' => [
+                'name' => 'Buka PDF Terkunci',
+                'desc' => 'Hapus password dan batasan cetak/salin dari PDF yang Anda tahu password-nya.',
+                'group' => 'edit', 'priority' => 'P1', 'icon' => 'unlock',
+            ],
         ];
     }
 

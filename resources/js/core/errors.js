@@ -20,7 +20,7 @@ export function friendlyError(err) {
     if (name === 'PasswordException' || /password|encrypt/i.test(msg)) {
         return {
             message: 'File ini dilindungi password atau terenkripsi.',
-            hint: 'Buka kunci file di aplikasi aslinya lalu coba lagi.',
+            hint: 'Untuk PDF, buka kuncinya dulu dengan alat Buka PDF Terkunci. File lain: buka kunci di aplikasi aslinya.',
         };
     }
     if (
