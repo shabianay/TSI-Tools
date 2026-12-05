@@ -247,8 +247,8 @@ class Guide
                 'intro' => 'Membuat pas foto ukuran 2×3, 3×4, atau 4×6 cm, atau mengubah ukuran foto ke piksel dan batas KB tertentu untuk formulir online.',
                 'steps' => [
                     ['title' => 'Pilih foto', 'body' => 'Seret satu foto (JPG, PNG, WebP, atau HEIC dari iPhone).'],
-                    ['title' => 'Atur potongan', 'body' => 'Pilih **Pas foto** dan ukurannya, atau **Ukuran bebas** dan isi lebar/tinggi piksel. Geser kotak ke wajah dan tarik sudutnya untuk mengatur besar potongan.'],
-                    ['title' => 'Batas ukuran file', 'body' => 'Bila portal membatasi ukuran (mis. maksimal 200 KB), isi kolom **Ukuran file maksimal**. Klik **Buat foto**.'],
+                    ['title' => 'Atur potongan', 'body' => 'Geser kotak ke wajah, lalu tarik titik di sudut kanan bawah untuk mengatur besar potongan. Sisakan sedikit ruang di atas kepala. Klik **Putar** bila foto miring.'],
+                    ['title' => 'Pilih ukuran & batas file', 'body' => 'Pilih **Pas foto** dan ukurannya (mis. 3 × 4 cm), atau **Ukuran bebas** dan isi lebar/tinggi piksel. Bila portal membatasi ukuran (mis. maksimal 200 KB), isi **Ukuran file maksimal**. Klik **Buat foto**.'],
                     ['title' => 'Unduh', 'body' => 'Unduh foto. Untuk pas foto tersedia juga **lembar cetak 4R** berisi beberapa foto, siap dicetak di studio foto.'],
                 ],
                 'tips' => [

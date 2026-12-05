@@ -1,5 +1,5 @@
 import { mountTool, UserError } from '../core/shell.js';
-import { readBytes, baseName, MIME } from '../core/util.js';
+import { el, readBytes, baseName, MIME } from '../core/util.js';
 import { loadPdfjs } from '../core/pdfjs.js';
 import { ghostscript, rewriteArgs } from '../core/gs.js';
 import { pdfTools, toBuffer } from '../core/pdf-worker-client.js';
@@ -46,6 +46,7 @@ export default function (root) {
         multiple: true,
         batch: true,
         runLabel: 'Perbaiki',
+        options: () => el('p text-sm text-muted', 'Struktur PDF disusun ulang dengan dua cara, lalu dipilih hasil yang memulihkan halaman paling banyak. Isi halaman yang masih terbaca tidak diubah.'),
         memoryFactor: 10,
         notice: 'Untuk PDF yang tidak bisa dibuka, terpotong saat diunduh, atau error di aplikasi tertentu. Struktur file dibangun ulang; halaman yang datanya masih ada akan dipulihkan.',
 
