@@ -44,18 +44,20 @@ class SecurityHeaders
      * Semua kode dimuat dari domain sendiri. Pengecualian yang diperlukan:
      * - 'wasm-unsafe-eval': Ghostscript/Tesseract/PDF.js memakai WebAssembly;
      * - style 'unsafe-inline': pratinjau dokumen Office menyisipkan gaya dokumen;
-     * - data:/blob:: gambar pratinjau, unduhan hasil, dan font yang tertanam di dokumen.
+     * - data:/blob:: gambar pratinjau, unduhan hasil, dan font yang tertanam di dokumen;
+     * - Cloudflare Web Analytics: skrip beacon disisipkan Cloudflare dan mengirim data kunjungan
+     *   (tanpa cookie, tanpa isi dokumen) ke cloudflareinsights.com.
      * Dipakai juga untuk halaman statis (App\Support\PageCache).
      */
     public static function policy(bool $secure, string $dev = ''): string
     {
         $policy = [
             "default-src 'self'",
-            "script-src 'self' 'wasm-unsafe-eval'".$dev,
+            "script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com".$dev,
             "style-src 'self' 'unsafe-inline'".$dev,
             "img-src 'self' data: blob:",
             "font-src 'self' data: blob:",
-            "connect-src 'self' data: blob:".$dev,
+            "connect-src 'self' data: blob: https://cloudflareinsights.com".$dev,
             "worker-src 'self' blob:",
             "frame-src 'self' blob:",
             "media-src 'self' blob:",
