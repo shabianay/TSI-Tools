@@ -75,10 +75,12 @@
     </main>
 
         <footer class="border-t border-line">
-            <div class="mx-auto flex max-w-6xl items-start gap-2 px-4 py-5 text-[13px] text-muted sm:px-6">
-                <svg viewBox="0 0 24 24" class="mt-px size-4 shrink-0 text-slate" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-                <span>File diproses di perangkat ini dan tidak pernah diunggah ke server.</span>
-                <span class="ml-auto hidden shrink-0 sm:inline">TheSolutionID-Tools</span>
+            <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-[13px] text-muted sm:flex-row sm:items-start sm:px-6">
+                <span class="flex items-start gap-2">
+                    <svg viewBox="0 0 24 24" class="mt-px size-4 shrink-0 text-slate" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                    <span>File diproses di perangkat ini dan tidak pernah diunggah ke server.</span>
+                </span>
+                <span class="shrink-0 sm:ml-auto">© {{ date('Y') }} <a href="https://thesolutionid.my.id/" class="font-medium text-ink underline decoration-line underline-offset-2 transition-colors hover:text-brand hover:decoration-brand">TheSolutionID</a> · Butuh website untuk bisnis? <a href="https://thesolutionid.my.id/" class="whitespace-nowrap font-medium text-brand hover:underline">Kunjungi kami</a></span>
             </div>
         </footer>
 </body>
