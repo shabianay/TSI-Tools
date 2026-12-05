@@ -80,6 +80,11 @@ Tidak perlu Docker, Redis, Node, atau akses root di server.
 - **OCR**: teks cetak saja (tulisan tangan di luar MVP). Diproses per halaman agar hemat memori.
 - **Kunci PDF** memakai enkripsi standar PDF RC4 128-bit (Ghostscript 9.56).
 - **Buka PDF Terkunci** menulis ulang PDF tanpa enkripsi (RC4, AES-128, AES-256). PDF yang perlu password untuk dibuka hanya bisa dibuka dengan password yang benar (tidak ada penebakan); batasan cetak/salin bisa dihapus tanpa password.
+- **Tanda Tangan PDF** menyisipkan tanda tangan sebagai gambar (bukan tanda tangan elektronik tersertifikasi).
+- **Perbaiki PDF** menulis ulang file lewat Ghostscript (cadangan: pdf-lib) dan melaporkan jumlah halaman yang terpulihkan.
+- **Bandingkan PDF**: mode Teks (diff kata, laporan HTML) dan Tampilan (beda piksel per halaman, laporan PDF).
+- **Pas Foto & KTP 1 Halaman** dicetak pada 300 dpi; ukuran kartu ID-1 85,6 × 54 mm.
+- **HEIC**: dekoder bawaan browser bila ada (Safari), selain itu libheif WASM (±0,8 MB gzip) yang dimuat saat dibutuhkan.
 - Batas ukuran file mengikuti RAM perangkat; aplikasi memberi peringatan untuk file besar.
 
 ## Lisensi pihak ketiga
@@ -88,6 +93,8 @@ Ghostscript WebAssembly berlisensi **AGPL-3.0**. Untuk pemakaian pribadi tidak m
 kewajiban AGPL (menyediakan kode sumber) bila website dibuka untuk orang lain.
 Pustaka lain: pdf-lib (MIT), PDF.js (Apache-2.0), Tesseract.js (Apache-2.0), docx (MIT),
 docx-preview (Apache-2.0), ExcelJS (MIT), PptxGenJS (MIT), JSZip (MIT/GPLv3), SortableJS (MIT).
+jsdiff (BSD-3-Clause, Bandingkan PDF), heic-to (LGPL-3.0, berisi libheif; dipakai tanpa modifikasi dan
+dimuat terpisah hanya di alat yang membaca HEIC).
 
 ## Panduan pemakaian
 

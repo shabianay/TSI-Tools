@@ -238,6 +238,34 @@ serveRpc({
     },
 
     /** Info halaman: jumlah halaman & ukuran (pt) */
+    /**
+     * Tempel gambar (tanda tangan/paraf) di halaman.
+     * placements: [{page (0-based), fx, fy, fw, fh}] dalam pecahan halaman yang terlihat, (0,0) = kiri-atas.
+     */
+    async stamp({ bytes, png, placements }) {
+        const doc = await load(bytes);
+        const img = await doc.embedPng(png);
+        const pages = doc.getPages();
+        for (const pl of placements) {
+            const page = pages[pl.page];
+            if (!page) continue;
+            const { VW, VH, r, map } = visualFrame(page);
+            const w = pl.fw * VW;
+            const h = pl.fh * VH;
+            // Titik kiri-bawah gambar dalam koordinat visual, lalu dipetakan ke ruang halaman
+            const pt = map(pl.fx * VW, VH - pl.fy * VH - h);
+            page.drawImage(img, { x: pt.x, y: pt.y, width: w, height: h, rotate: degrees(r) });
+        }
+        return save(doc);
+    },
+
+    /** Simpan ulang PDF yang strukturnya rusak (pdf-lib membangun ulang tabel xref). */
+    async resave({ bytes }) {
+        const doc = await PDFDocument.load(bytes, { updateMetadata: false, ignoreEncryption: true, throwOnInvalidObject: false });
+        if (!doc.getPageCount()) throw new Error('No pages');
+        return save(doc);
+    },
+
     async info({ bytes }) {
         const doc = await load(bytes);
         return { pageCount: doc.getPageCount() };

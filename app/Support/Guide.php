@@ -209,6 +209,81 @@ class Guide
                 ],
                 'tips' => ['Kirim password lewat jalur berbeda dari file-nya (mis. file lewat email, password lewat chat).'],
             ],
+            'tanda-tangan-pdf' => [
+                'intro' => 'Menempelkan tanda tangan (atau paraf) Anda di halaman PDF, tanpa mencetak dan memindai ulang.',
+                'steps' => [
+                    ['title' => 'Pilih PDF', 'body' => 'Seret PDF yang akan ditandatangani ke kotak unggah.'],
+                    ['title' => 'Buat tanda tangan', 'body' => 'Pilih **Gambar** lalu tulis tanda tangan dengan mouse, jari, atau stylus. Atau pilih **Unggah foto** dan pilih foto tanda tangan di kertas putih; latar putih dihapus otomatis.'],
+                    ['title' => 'Tempatkan', 'body' => 'Klik di halaman tempat tanda tangan diletakkan. Seret untuk memindahkan, tarik titik sudut untuk mengubah ukuran. Untuk paraf di setiap halaman, klik **Salin ke semua halaman**.'],
+                    ['title' => 'Simpan & unduh', 'body' => 'Klik **Simpan PDF bertanda tangan**, lalu **Unduh**.'],
+                ],
+                'tips' => [
+                    'Ini tanda tangan berupa gambar, setara tanda tangan basah yang dipindai. Untuk dokumen yang mensyaratkan tanda tangan elektronik tersertifikasi, gunakan penyedia resmi.',
+                    'Foto tanda tangan dengan pulpen hitam atau biru tebal di kertas putih polos agar hasilnya bersih.',
+                ],
+            ],
+            'perbaiki-pdf' => [
+                'intro' => 'Memulihkan PDF yang rusak: tidak bisa dibuka, terpotong saat diunduh, atau error di aplikasi tertentu.',
+                'steps' => [
+                    ['title' => 'Pilih PDF', 'body' => 'Seret satu atau beberapa PDF yang bermasalah ke kotak unggah.'],
+                    ['title' => 'Perbaiki', 'body' => 'Klik **Perbaiki**. Struktur file dibangun ulang dan halaman yang datanya masih ada dipulihkan.'],
+                    ['title' => 'Unduh', 'body' => 'Periksa keterangan jumlah halaman yang terpulihkan, lalu klik **Unduh**.'],
+                ],
+                'tips' => [
+                    'Bila hanya sebagian halaman kembali, sisa datanya memang sudah hilang. Unduh ulang file dari sumbernya bila memungkinkan.',
+                    'PDF yang terkunci password perlu dibuka dulu dengan **Buka PDF Terkunci**.',
+                ],
+            ],
+            'bandingkan-pdf' => [
+                'intro' => 'Membandingkan dua versi PDF, misalnya kontrak lama dan revisi, untuk menemukan bagian yang berubah.',
+                'steps' => [
+                    ['title' => 'Pilih dua PDF', 'body' => 'Pilih versi lama dan versi baru sekaligus. Bila urutannya terbalik, klik **Tukar lama & baru**.'],
+                    ['title' => 'Pilih cara membandingkan', 'body' => '**Teks** menampilkan kata yang ditambah (hijau) dan dihapus (merah dicoret). **Tampilan** menandai perbedaan visual per halaman, cocok untuk hasil scan.'],
+                    ['title' => 'Lihat & unduh laporan', 'body' => 'Perbedaan tampil langsung di halaman. Klik **Unduh** untuk menyimpan laporan (HTML untuk mode Teks, PDF untuk mode Tampilan).'],
+                ],
+                'tips' => ['Mode Teks tidak bisa membaca PDF hasil scan. Jalankan **OCR** dulu, atau pakai mode Tampilan.'],
+            ],
+            'ubah-ukuran-foto' => [
+                'intro' => 'Membuat pas foto ukuran 2×3, 3×4, atau 4×6 cm, atau mengubah ukuran foto ke piksel dan batas KB tertentu untuk formulir online.',
+                'steps' => [
+                    ['title' => 'Pilih foto', 'body' => 'Seret satu foto (JPG, PNG, WebP, atau HEIC dari iPhone).'],
+                    ['title' => 'Atur potongan', 'body' => 'Pilih **Pas foto** dan ukurannya, atau **Ukuran bebas** dan isi lebar/tinggi piksel. Geser kotak ke wajah dan tarik sudutnya untuk mengatur besar potongan.'],
+                    ['title' => 'Batas ukuran file', 'body' => 'Bila portal membatasi ukuran (mis. maksimal 200 KB), isi kolom **Ukuran file maksimal**. Klik **Buat foto**.'],
+                    ['title' => 'Unduh', 'body' => 'Unduh foto. Untuk pas foto tersedia juga **lembar cetak 4R** berisi beberapa foto, siap dicetak di studio foto.'],
+                ],
+                'tips' => [
+                    'Pas foto dibuat pada 300 dpi, standar cetak foto.',
+                    'Latar foto tidak diganti otomatis. Untuk latar merah/biru, foto di depan dinding berwarna polos.',
+                ],
+            ],
+            'ktp-satu-halaman' => [
+                'intro' => 'Menyusun foto depan dan belakang KTP, SIM, NPWP, atau kartu lain di satu halaman A4/F4 dengan ukuran asli, seperti hasil fotokopi.',
+                'steps' => [
+                    ['title' => 'Pilih foto kartu', 'body' => 'Pilih foto depan lalu belakang. Bisa beberapa kartu sekaligus; setiap dua foto dianggap satu kartu.'],
+                    ['title' => 'Paskan potongan', 'body' => 'Geser dan tarik kotak di setiap foto sampai pas dengan tepi kartu. Klik ↻ bila foto miring.'],
+                    ['title' => 'Pilih kertas & ukuran', 'body' => 'Pilih A4 atau F4. **Asli (100%)** sama dengan ukuran kartu sebenarnya; pilih 150% atau 200% bila diminta lebih besar. Klik **Susun di satu halaman**.'],
+                    ['title' => 'Unduh & cetak', 'body' => 'Unduh PDF dan cetak dengan skala **100% / Ukuran sebenarnya**, bukan "Sesuaikan dengan halaman".'],
+                ],
+                'tips' => ['Untuk berkas yang dikirim online, tambahkan watermark tujuan dengan **Watermark PDF** agar salinan KTP tidak disalahgunakan.'],
+            ],
+            'heic-ke-jpg' => [
+                'intro' => 'Mengubah foto iPhone berformat HEIC/HEIF menjadi JPG yang bisa dibuka dan diunggah di mana saja.',
+                'steps' => [
+                    ['title' => 'Pilih foto HEIC', 'body' => 'Seret satu atau banyak foto .heic sekaligus.'],
+                    ['title' => 'Ubah', 'body' => 'Pilih JPG (paling umum) atau PNG, lalu klik **Ubah ke JPG**. Pemakaian pertama mengunduh mesin pembaca HEIC sekali.'],
+                    ['title' => 'Unduh', 'body' => $unduh],
+                ],
+                'tips' => ['Di iPhone, foto bisa langsung tersimpan sebagai JPG lewat Pengaturan → Kamera → Format → **Paling Kompatibel**.'],
+            ],
+            'ubah-format-gambar' => [
+                'intro' => 'Mengubah format gambar: JPG, PNG, WebP, HEIC, GIF, BMP, atau AVIF menjadi JPG, PNG, atau WebP.',
+                'steps' => [
+                    ['title' => 'Pilih gambar', 'body' => 'Seret satu atau banyak gambar sekaligus.'],
+                    ['title' => 'Pilih format', 'body' => '**JPG** paling umum, **PNG** tanpa penurunan mutu dan mendukung transparan, **WebP** paling kecil. Atur kualitas bila perlu, lalu klik **Ubah format**.'],
+                    ['title' => 'Unduh', 'body' => $unduh],
+                ],
+                'tips' => ['Data EXIF seperti lokasi foto tidak ikut tersimpan di hasil, jadi lebih aman dibagikan.'],
+            ],
             'buka-kunci-pdf' => [
                 'intro' => 'Menghapus password dan batasan (tidak boleh dicetak, disalin, atau diedit) dari PDF milik Anda, sehingga file bisa dibuka dan diolah tanpa password lagi.',
                 'steps' => [

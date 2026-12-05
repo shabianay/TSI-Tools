@@ -128,8 +128,11 @@ export function compressArgs(levelOrSetting) {
     ];
 }
 
-/** Tulis ulang PDF tanpa enkripsi. Password hanya dipakai Ghostscript untuk membaca file masukan. */
-export function decryptArgs(password) {
+/**
+ * Tulis ulang PDF lewat pdfwrite: menghapus enkripsi (password hanya dipakai untuk membaca masukan)
+ * sekaligus membangun ulang struktur file yang rusak.
+ */
+export function rewriteArgs(password) {
     return [
         '-sDEVICE=pdfwrite',
         '-dCompatibilityLevel=1.5',
@@ -143,6 +146,8 @@ export function decryptArgs(password) {
         '/in.pdf',
     ];
 }
+
+export const decryptArgs = rewriteArgs;
 
 export function encryptArgs({ userPassword, ownerPassword, allowPrint = true, allowCopy = false, allowEdit = false }) {
     // Bit izin PDF (R3): 3=print, 4=modify, 5=copy, 6=annot, 9=fill, 10=extract, 11=assemble, 12=print hi-res

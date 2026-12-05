@@ -11,6 +11,7 @@ class Tools
     public const GROUPS = [
         'kompresi' => 'Kompresi',
         'konversi' => 'Konversi',
+        'foto' => 'Foto & Gambar',
         'ocr' => 'OCR',
         'edit' => 'Edit PDF',
     ];
@@ -99,6 +100,41 @@ class Tools
                 'name' => 'Kunci PDF',
                 'desc' => 'Lindungi PDF dengan password.',
                 'group' => 'edit', 'priority' => 'P1', 'icon' => 'lock',
+            ],
+            'tanda-tangan-pdf' => [
+                'name' => 'Tanda Tangan PDF',
+                'desc' => 'Gambar atau unggah tanda tangan, lalu tempel di halaman PDF. Bisa paraf di semua halaman.',
+                'group' => 'edit', 'priority' => 'P1', 'icon' => 'sign',
+            ],
+            'perbaiki-pdf' => [
+                'name' => 'Perbaiki PDF',
+                'desc' => 'Pulihkan PDF yang rusak, terpotong saat diunduh, atau tidak bisa dibuka.',
+                'group' => 'edit', 'priority' => 'P1', 'icon' => 'wrench',
+            ],
+            'bandingkan-pdf' => [
+                'name' => 'Bandingkan PDF',
+                'desc' => 'Temukan teks yang ditambah atau dihapus di antara dua versi PDF.',
+                'group' => 'edit', 'priority' => 'P1', 'icon' => 'compare',
+            ],
+            'ubah-ukuran-foto' => [
+                'name' => 'Pas Foto & Ubah Ukuran',
+                'desc' => 'Pas foto 2×3, 3×4, 4×6 dengan lembar cetak, atau ubah ukuran piksel dan batas KB.',
+                'group' => 'foto', 'priority' => 'P1', 'icon' => 'crop',
+            ],
+            'ktp-satu-halaman' => [
+                'name' => 'KTP Bolak-balik 1 Halaman',
+                'desc' => 'Foto depan dan belakang KTP/SIM/kartu disusun di satu A4, ukuran asli seperti fotokopi.',
+                'group' => 'foto', 'priority' => 'P1', 'icon' => 'card',
+            ],
+            'heic-ke-jpg' => [
+                'name' => 'HEIC ke JPG',
+                'desc' => 'Ubah foto iPhone (HEIC) menjadi JPG agar bisa diunggah ke mana saja.',
+                'group' => 'foto', 'priority' => 'P1', 'icon' => 'img',
+            ],
+            'ubah-format-gambar' => [
+                'name' => 'Ubah Format Gambar',
+                'desc' => 'JPG, PNG, WebP, HEIC, GIF, BMP menjadi JPG, PNG, atau WebP.',
+                'group' => 'foto', 'priority' => 'P1', 'icon' => 'swap',
             ],
             'buka-kunci-pdf' => [
                 'name' => 'Buka PDF Terkunci',

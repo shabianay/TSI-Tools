@@ -26,7 +26,35 @@ export function jpegOrientation(bytes) {
     return 1;
 }
 
+/** Foto iPhone (HEIC/HEIF): dikenali dari ekstensi, tipe, atau tanda 'ftyp' di awal file. */
+export async function isHeic(file) {
+    if (/\.(heic|heif)$/i.test(file.name || '') || /image\/hei[cf]/i.test(file.type || '')) return true;
+    const head = new Uint8Array(await file.slice(4, 12).arrayBuffer());
+    const tag = String.fromCharCode(...head);
+    return /^ftyp(heic|heix|hevc|hevx|mif1|msf1)$/.test(tag);
+}
+
+/**
+ * HEIC: pakai dekoder bawaan browser bila ada (Safari), selain itu mesin libheif (±3 MB)
+ * yang baru diunduh saat dibutuhkan. Varian "csp" tidak memakai eval.
+ */
+async function decodeHeic(file) {
+    try {
+        return await createImageBitmap(file, { imageOrientation: 'from-image' });
+    } catch {
+        const { heicTo } = await import('heic-to/csp');
+        try {
+            return await heicTo({ blob: file, type: 'bitmap', options: { imageOrientation: 'from-image' } });
+        } catch (err) {
+            const e = new Error('Foto HEIC ini tidak bisa dibaca: ' + (err?.message || err));
+            e.name = 'InvalidImage';
+            throw e;
+        }
+    }
+}
+
 export async function decodeImage(file) {
+    if (await isHeic(file)) return decodeHeic(file);
     try {
         return await createImageBitmap(file, { imageOrientation: 'from-image' });
     } catch {
