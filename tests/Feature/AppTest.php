@@ -225,6 +225,33 @@ class AppTest extends TestCase
         $this->assertStringContainsString('data-log-url=""', $this->get('/alat/ocr')->getContent());
     }
 
+    public function test_host_palsu_tidak_mengubah_url_dan_tidak_disimpan(): void
+    {
+        config(['app.page_cache' => true]);
+        $dir = \App\Support\PageCache::dir();
+        \Illuminate\Support\Facades\File::deleteDirectory($dir);
+
+        try {
+            // Host lain / port lain / X-Forwarded-Host: halaman tidak pernah disimpan untuk semua pengunjung
+            $this->get('http://evil.example/alat/kompres-pdf')->assertOk();
+            $this->get('http://localhost:8443/alat/kompres-pdf')->assertOk();
+            // Seperti di produksi: proxy (Cloudflare) dipercaya, tetapi X-Forwarded-Host tidak
+            \Illuminate\Http\Middleware\TrustProxies::at('*');
+            $this->withHeaders(['X-Forwarded-Host' => 'evil.example', 'X-Forwarded-Port' => '8443'])->get('http://localhost/alat/kompres-gambar')->assertOk();
+            $this->assertFileDoesNotExist("{$dir}/alat/kompres-pdf.html");
+            $this->assertFileExists("{$dir}/alat/kompres-gambar.html");
+            $this->assertStringNotContainsString('evil.example', file_get_contents("{$dir}/alat/kompres-gambar.html"));
+        } finally {
+            \Illuminate\Http\Middleware\TrustProxies::at([]);
+            \Illuminate\Support\Facades\File::deleteDirectory($dir);
+        }
+    }
+
+    public function test_riwayat_tahan_parameter_array(): void
+    {
+        $this->actingAs($this->owner())->get('/riwayat?tool[]=x&status[]=y&who[]=z')->assertOk();
+    }
+
     public function test_cache_halaman_statis(): void
     {
         config(['app.page_cache' => true]);

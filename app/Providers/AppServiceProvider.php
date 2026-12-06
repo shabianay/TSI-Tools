@@ -25,6 +25,9 @@ class AppServiceProvider extends ServiceProvider
 
         $proxies = config('app.trusted_proxies');
         TrustProxies::at($proxies === ['*'] ? '*' : $proxies);
+        // Dari proxy hanya IP asli & HTTPS yang dipercaya. X-Forwarded-Host/Port tidak: header itu bisa
+        // dikirim pengunjung lewat Cloudflare dan akan mengubah semua URL di halaman.
+        TrustProxies::withHeaders(Request::HEADER_X_FORWARDED_FOR | Request::HEADER_X_FORWARDED_PROTO);
 
         // Catatan riwayat: per IP, ditambah batas total untuk semua pengunjung
         RateLimiter::for('task-log', function (Request $request) {
@@ -41,6 +44,11 @@ class AppServiceProvider extends ServiceProvider
         // PRD: HTTPS wajib. Di produksi semua URL dibuat dengan https.
         if ($this->app->environment('production') || config('app.force_https')) {
             URL::forceScheme('https');
+        }
+        // Semua URL (aset, tautan, endpoint) dibuat dari APP_URL, bukan dari header Host kiriman pengunjung.
+        // Tanpa ini, satu request dengan Host palsu bisa tersimpan di halaman statis untuk semua orang.
+        if ($this->app->environment('production')) {
+            URL::forceRootUrl(rtrim((string) config('app.url'), '/'));
         }
     }
 }

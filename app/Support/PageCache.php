@@ -51,6 +51,8 @@ class PageCache
     {
         return self::enabled()
             && $request->isMethod('GET')
+            // Hanya request ke alamat resmi (APP_URL): halaman dari Host/port lain tidak pernah disimpan
+            && self::sameHost($request)
             && $request->getQueryString() === null
             && $request->route()?->named(...self::ROUTES)
             && ! $request->user()
@@ -58,6 +60,14 @@ class PageCache
             && ! $request->cookies->has(config('session.cookie'))
             && $response->getStatusCode() === 200
             && str_starts_with((string) $response->headers->get('Content-Type'), 'text/html');
+    }
+
+    private static function sameHost(Request $request): bool
+    {
+        $app = parse_url((string) config('app.url'));
+        $port = $app['port'] ?? (($app['scheme'] ?? 'http') === 'https' ? 443 : 80);
+
+        return strcasecmp($request->getHost(), $app['host'] ?? '') === 0 && $request->getPort() === $port;
     }
 
     public static function store(string $path, string $html): bool

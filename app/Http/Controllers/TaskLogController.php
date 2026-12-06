@@ -12,9 +12,11 @@ class TaskLogController extends Controller
 {
     public function index(Request $request)
     {
-        $status = $request->query('status');
-        $tool = $request->query('tool');
-        $who = $request->query('who');
+        // Selalu string: ?tool[]=x tidak boleh membuat error 500
+        $q = fn (string $key) => is_string($v = $request->query($key)) && $v !== '' ? $v : null;
+        $status = $q('status');
+        $tool = $q('tool');
+        $who = $q('who');
 
         $logs = TaskLog::query()
             ->when(in_array($status, ['success', 'failed', 'original'], true), fn ($q) => $q->where('status', $status))

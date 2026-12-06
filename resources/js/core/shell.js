@@ -456,8 +456,10 @@ export function mountTool(root, cfg) {
         const sizeAfter = outBlobs.length ? outBlobs.reduce((s, r) => s + r.blob.size, 0) : null;
         const status = errorMessage ? 'failed' : out.some((r) => r.status === 'original') ? 'original' : 'success';
         const message = errorMessage || out.map((r) => r.logMessage).filter(Boolean).join(' ') || null;
-        const name = files.length > 1 ? `${files[0].name} +${files.length - 1} lainnya` : files[0]?.name || '-';
+        // Token CSRF hanya ada untuk pengelola. Pengunjung: nama file tidak pernah keluar dari perangkat, cukup jenisnya.
         const csrf = document.querySelector('meta[name="csrf-token"]')?.content;
+        const label = (f) => (csrf ? f.name : `file.${(/\.([a-z0-9]{1,5})$/i.exec(f.name)?.[1] || 'bin').toLowerCase()}`);
+        const name = files.length > 1 ? `${label(files[0])} +${files.length - 1} lainnya` : files[0] ? label(files[0]) : '-';
         fetch(root.dataset.logUrl, {
             method: 'POST',
             headers: {
