@@ -92,6 +92,8 @@
     .thumb.is-selected { @apply border-brand bg-accent-soft; }
     .thumb.is-off { @apply opacity-40; }
     .thumb .thumb-label { @apply text-xs text-muted tabular-nums; }
+    /* Kotak tetap setinggi thumbnail: halaman yang diputar tidak keluar dari kartunya */
+    .thumb .thumb-frame { @apply grid h-40 w-full place-items-center; }
     .sortable-ghost { @apply opacity-30; }
 
     /* Langkah 1-2-3 di halaman alat */

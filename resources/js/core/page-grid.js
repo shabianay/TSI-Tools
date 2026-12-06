@@ -107,9 +107,11 @@ export async function pageGrid(container, files, { mode = 'select', sortable = f
         n.classList.toggle('is-off', mode === 'toggle' && !item.selected);
         {
             // Halaman tegak yang diputar 90°/270° jadi mendatar: perkecil agar tetap di dalam kotak thumbnail
+            // Setelah diputar 90°/270°, lebar & tinggi bertukar: perkecil agar tetap muat di kotak (lebar kartu × 160px)
             const f = n.querySelector('.thumb-frame');
+            const c = f.firstElementChild;
             const side = item.rotate % 180 !== 0;
-            const k = side && f.offsetHeight ? Math.min(1, f.offsetWidth / f.offsetHeight) : 1;
+            const k = side && c?.offsetWidth && c.offsetHeight ? Math.min(1, f.clientHeight / c.offsetWidth, f.clientWidth / c.offsetHeight) : 1;
             f.style.transform = item.rotate ? `rotate(${item.rotate}deg)${k < 1 ? ` scale(${k.toFixed(3)})` : ''}` : '';
         }
         n.setAttribute('aria-pressed', String(!!item.selected));
