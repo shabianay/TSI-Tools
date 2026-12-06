@@ -16,37 +16,63 @@
 @endpush
 
 @section('content')
-<div class="mb-8 max-w-2xl">
-    <h1 class="font-display text-[28px] leading-tight sm:text-[32px]">Mau mengerjakan apa?</h1>
-    <p class="mt-2 text-muted">Kompres PDF sampai di bawah 1 MB, ubah Word ke PDF atau PDF ke Word, dan baca teks dari hasil scan. Gratis, tanpa daftar, dan file diproses di browser ini tanpa diunggah.</p>
+<div class="mb-8 sm:mb-10">
+    <h1 class="font-display text-[28px] leading-tight sm:text-[34px]">Mau mengerjakan apa?</h1>
+    <p class="mt-2 max-w-2xl text-muted">Kompres PDF sampai di bawah 1 MB, ubah Word ke PDF atau PDF ke Word, buat pas foto, dan baca teks dari hasil scan. Gratis, tanpa daftar, dan file diproses di browser ini tanpa diunggah.</p>
+
+    <div class="mt-6 max-w-2xl">
+        <label for="cari-alat" class="sr-only">Cari alat</label>
+        <div class="relative">
+            <svg viewBox="0 0 24 24" class="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-muted" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+            <input id="cari-alat" type="search" autocomplete="off" enterkeyhint="search" data-tool-search
+                   placeholder="Cari alat, mis. kompres, KTP, pas foto, gabung"
+                   class="input h-12 pl-11 sm:text-[15px]">
+        </div>
+        <p class="mt-2 text-[13px] text-muted" data-tool-search-status aria-live="polite"></p>
+    </div>
+
+    <nav class="-mx-4 mt-3 overflow-x-auto px-4 sm:mx-0 sm:px-0" aria-label="Kelompok alat" data-group-chips>
+        <ul class="flex w-max gap-2 sm:w-auto sm:flex-wrap">
+            @foreach ($groupNames as $key => $label)
+                @continue(empty($groups[$key]))
+                <li><a href="#grp-{{ $key }}" class="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-white px-3.5 py-1.5 text-sm font-medium text-ink shadow-panel transition-colors hover:border-accent/50 hover:text-accent">{{ $label }} <span class="text-[12px] font-normal text-muted tabular-nums">{{ count($groups[$key]) }}</span></a></li>
+            @endforeach
+        </ul>
+    </nav>
 </div>
 
-<div class="space-y-8">
+<div class="space-y-9" data-tool-groups>
     @foreach ($groupNames as $key => $label)
         @continue(empty($groups[$key]))
-        <section aria-labelledby="grp-{{ $key }}">
+        <section id="grp-{{ $key }}" class="scroll-mt-20" aria-labelledby="grp-{{ $key }}-h" data-tool-group>
             <div class="mb-3 flex items-baseline gap-2">
-                <h2 id="grp-{{ $key }}" class="text-[15px] font-semibold">{{ $label }}</h2>
-                <span class="text-[13px] text-muted tabular-nums">{{ count($groups[$key]) }} alat</span>
+                <h2 id="grp-{{ $key }}-h" class="text-base font-semibold">{{ $label }}</h2>
+                <span class="text-[13px] text-muted tabular-nums" data-group-count>{{ count($groups[$key]) }} alat</span>
             </div>
-            <ul class="card grid divide-y divide-line overflow-hidden md:grid-cols-2 md:divide-y-0">
-                @foreach ($groups[$key] as $i => $tool)
-                    <li @class(['md:border-line', 'md:border-t' => $loop->index >= 2, 'md:border-l' => $loop->index % 2 === 1, 'md:col-span-2' => $loop->last && $loop->count % 2 === 1])>
-                        <a href="{{ route('tool', $tool['slug']) }}" class="group flex h-full items-start gap-3.5 px-4 py-4 transition-colors hover:bg-canvas sm:px-5">
-                            <span class="mt-0.5 text-slate transition-colors group-hover:text-accent">
+            <ul class="grid gap-2.5 md:grid-cols-2 md:gap-3">
+                @foreach ($groups[$key] as $tool)
+                    <li data-tool-item data-search="{{ \Illuminate\Support\Str::lower($tool['name'].' '.$tool['desc'].' '.$label.' '.(\App\Support\Tools::KEYWORDS[$tool['slug']] ?? '')) }}">
+                        <a href="{{ route('tool', $tool['slug']) }}" class="group flex h-full items-start gap-3.5 rounded-lg border border-line bg-white px-4 py-3.5 shadow-panel transition-[border-color,box-shadow] hover:border-accent/40 hover:shadow-raise sm:px-5 sm:py-4">
+                            <span class="mt-0.5 shrink-0 text-slate transition-colors group-hover:text-accent">
                                 @include('partials.icon', ['name' => $tool['icon'], 'class' => 'size-[22px]'])
                             </span>
                             <span class="min-w-0 flex-1">
-                                <span class="block font-semibold group-hover:text-accent">{{ $tool['name'] }}</span>
+                                <span class="block font-semibold leading-snug group-hover:text-accent">{{ $tool['name'] }}</span>
                                 <span class="mt-0.5 block text-sm leading-snug text-muted">{{ $tool['desc'] }}</span>
                             </span>
-                            <svg viewBox="0 0 24 24" class="mt-1 size-4 shrink-0 text-line-strong transition-all group-hover:translate-x-0.5 group-hover:text-accent" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            <svg viewBox="0 0 24 24" class="mt-1 size-4 shrink-0 text-line-strong transition-[color,translate] group-hover:translate-x-0.5 group-hover:text-accent" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
                         </a>
                     </li>
                 @endforeach
             </ul>
         </section>
     @endforeach
+
+    <div class="hidden rounded-lg border border-dashed border-line-strong bg-white px-6 py-10 text-center" data-tool-empty>
+        <p class="font-semibold">Alat tidak ditemukan</p>
+        <p class="mt-1 text-sm text-muted">Coba kata lain, misalnya <q>pdf</q>, <q>foto</q>, atau <q>word</q>.</p>
+        <button type="button" class="btn-ghost btn-sm mt-4" data-tool-search-clear>Tampilkan semua alat</button>
+    </div>
 </div>
 
 @if ($recent->isNotEmpty())

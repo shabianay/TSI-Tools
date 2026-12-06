@@ -21,6 +21,14 @@ class ToolController extends Controller
         $tool = Tools::find($slug);
         abort_if(! $tool, 404);
 
-        return view('tools.show', ['tool' => $tool, 'groupName' => Tools::GROUPS[$tool['group']] ?? '']);
+        $guide = \App\Support\Guide::all()[$slug] ?? null;
+        $related = collect(Tools::grouped()[$tool['group']] ?? [])->where('slug', '!=', $slug)->values();
+
+        return view('tools.show', [
+            'tool' => $tool,
+            'groupName' => Tools::GROUPS[$tool['group']] ?? '',
+            'steps' => collect($guide['steps'] ?? [])->pluck('title'),
+            'related' => $related,
+        ]);
     }
 }

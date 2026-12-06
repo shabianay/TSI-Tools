@@ -69,14 +69,14 @@ function fileOrder(api) {
     if (api.files.length < 2) return '';
     return el('ol mb-3 flex flex-wrap gap-2 text-xs',
         api.files.map((f, i) =>
-            el('li flex items-center gap-1 rounded-full border border-line bg-white py-1 pl-3 pr-1',
+            el('li flex items-center gap-0.5 rounded-full border border-line bg-white py-0.5 pl-3 pr-0.5',
                 el('span font-semibold text-muted', `${i + 1}.`),
                 el('span max-w-48 truncate', { title: f.name }, f.name),
-                el('button rounded-full px-1.5 text-muted hover:bg-canvas', {
+                el('button grid size-8 place-items-center rounded-full text-sm text-muted hover:bg-canvas disabled:opacity-30', {
                     type: 'button', 'aria-label': 'Geser ke kiri', disabled: i === 0,
                     onclick: () => move(api, i, -1),
                 }, '←'),
-                el('button rounded-full px-1.5 text-muted hover:bg-canvas', {
+                el('button grid size-8 place-items-center rounded-full text-sm text-muted hover:bg-canvas disabled:opacity-30', {
                     type: 'button', 'aria-label': 'Geser ke kanan', disabled: i === api.files.length - 1,
                     onclick: () => move(api, i, 1),
                 }, '→'),

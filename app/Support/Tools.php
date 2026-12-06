@@ -16,6 +16,35 @@ class Tools
         'edit' => 'Edit PDF',
     ];
 
+    /** Kata lain yang sering dipakai orang saat mencari alat (pencarian di beranda). */
+    public const KEYWORDS = [
+        'kompres-pdf' => 'perkecil kecilkan ukuran mb kb compress shrink',
+        'kompres-gambar' => 'perkecil kecilkan foto jpg png ukuran kb compress',
+        'kompres-docx' => 'perkecil word pptx xlsx dokumen',
+        'office-ke-pdf' => 'word excel powerpoint docx xlsx pptx convert',
+        'pdf-ke-word' => 'docx edit convert',
+        'gambar-ke-pdf' => 'foto jpg png scan ijazah convert',
+        'pdf-ke-gambar' => 'jpg png foto convert',
+        'pdf-ke-excel' => 'tabel xlsx spreadsheet',
+        'pdf-ke-powerpoint' => 'ppt pptx slide presentasi',
+        'ocr' => 'scan teks baca tulisan salin',
+        'gabung-pdf' => 'satukan merge jadikan satu',
+        'pisah-pdf' => 'split ambil halaman potong pecah',
+        'putar-pdf' => 'rotate terbalik miring',
+        'watermark-pdf' => 'tanda air salinan',
+        'nomor-halaman' => 'page number penomoran',
+        'kunci-pdf' => 'password proteksi amankan encrypt',
+        'tanda-tangan-pdf' => 'ttd paraf sign signature',
+        'perbaiki-pdf' => 'rusak error repair corrupt',
+        'bandingkan-pdf' => 'compare beda revisi perbedaan',
+        'buka-kunci-pdf' => 'unlock hapus password',
+        'ubah-ukuran-foto' => 'pas foto resize 3x4 4x6 2x3 cpns lamaran crop potong',
+        'ganti-background-foto' => 'latar background merah biru putih hapus transparan cpns',
+        'ktp-satu-halaman' => 'fotokopi kartu sim npwp depan belakang',
+        'heic-ke-jpg' => 'iphone heif foto',
+        'ubah-format-gambar' => 'convert jpg png webp heic konversi',
+    ];
+
     public static function all(): array
     {
         return [

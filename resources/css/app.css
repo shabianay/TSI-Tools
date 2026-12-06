@@ -64,21 +64,24 @@
 @utility card { @apply rounded-lg border border-line bg-white shadow-panel; }
 @utility field-label { @apply mb-1.5 block text-sm font-semibold text-ink; }
 @utility field-hint { @apply mt-1.5 text-[13px] text-muted; }
+/* 16px di HP: iOS Safari memperbesar halaman bila kolom yang diketuk berhuruf < 16px */
 @utility input {
-    @apply w-full rounded-md border border-line-strong bg-white px-3 py-2 text-sm text-ink shadow-panel
+    @apply w-full rounded-md border border-line-strong bg-white px-3 py-2 text-base text-ink shadow-panel sm:text-sm
         transition-colors placeholder:text-muted focus:border-brand focus:outline-none focus:ring-3 focus:ring-brand/20;
     min-height: 2.5rem;
 }
 
 @layer components {
-    .seg { @apply inline-flex flex-wrap gap-0.5 rounded-md border border-line-strong bg-canvas p-0.5; }
-    .seg label { @apply cursor-pointer; }
+    /* Pilihan bersegmen: bila terlipat (HP), setiap baris dibagi rata agar tidak ada sisa ompong */
+    .seg { @apply inline-flex max-w-full flex-wrap gap-0.5 rounded-md border border-line-strong bg-canvas p-0.5; }
+    .seg label { @apply flex-auto cursor-pointer; }
     .seg input { @apply sr-only; }
-    .seg span { @apply block rounded-[5px] px-3 py-1.5 text-sm text-muted transition-colors hover:text-ink; }
+    .seg span { @apply block rounded-[5px] px-3 py-2 text-center sm:py-1.5 text-sm whitespace-nowrap text-muted transition-colors hover:text-ink; }
     .seg input:checked + span { @apply bg-white font-semibold text-ink shadow-[0_1px_2px_rgb(17_20_24/0.12)]; }
     .seg input:focus-visible + span { outline: 2px solid var(--color-brand); outline-offset: 1px; }
 
-    .check { @apply flex cursor-pointer items-start gap-2.5 text-sm; }
+    /* Baris centang diberi ruang vertikal agar mudah diketuk jari (≥ 32px) */
+    .check { @apply flex cursor-pointer items-start gap-2.5 py-1.5 text-sm sm:py-0.5; }
     .check input { width: 1rem; height: 1rem; margin-top: 0.15rem; flex: none; accent-color: var(--color-accent); }
 
     .thumb {
@@ -100,6 +103,9 @@
     .stepper .is-current .label { @apply font-semibold text-ink; }
     .stepper .is-done .label { @apply text-ink; }
 }
+
+/* Penggeser (transparansi, kualitas): jalur tipis tapi area sentuh setinggi jari */
+input[type='range'] { height: 2rem; accent-color: var(--color-accent); cursor: pointer; }
 
 .dropzone.is-over { border-color: var(--color-brand); background: var(--color-accent-soft); }
 

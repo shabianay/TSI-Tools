@@ -51,13 +51,18 @@
             <span>{{ $groupName }}</span>
         </nav>
 
-        <header class="mb-10 flex flex-wrap items-start gap-x-3.5 gap-y-4">
-            <span class="mt-1 text-slate">@include('partials.icon', ['name' => $tool['icon'], 'class' => 'size-7'])</span>
+        <header class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
             <div class="min-w-0 max-w-2xl flex-1">
-                <h1 class="font-display text-[26px] leading-tight sm:text-[30px]">{{ $tool['name'] }}</h1>
-                <p class="mt-2 text-muted">{{ $guide['intro'] }}</p>
+                <h1 class="flex items-center gap-3 font-display text-[26px] leading-tight sm:text-[30px]">
+                    <span class="grid size-10 shrink-0 place-items-center rounded-lg border border-line bg-white text-slate shadow-panel sm:size-11">@include('partials.icon', ['name' => $tool['icon'], 'class' => 'size-[22px] sm:size-6'])</span>
+                    <span class="min-w-0">{{ $tool['name'] }}</span>
+                </h1>
+                <p class="mt-2.5 text-muted">{{ $guide['intro'] }}</p>
             </div>
-            <a href="{{ route('tool', $tool['slug']) }}" class="btn-primary">Buka alat</a>
+            <a href="{{ route('tool', $tool['slug']) }}" class="btn-primary self-start">
+                Buka alat
+                <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
         </header>
 
         <ol class="space-y-12">

@@ -208,8 +208,8 @@ export default function (root) {
             const layer = el('div', { style: 'position:absolute;inset:0' });
             const stage = el('div', { style: 'position:relative;display:inline-block;line-height:0;cursor:copy', class: 'shadow-panel border border-line' }, pageCanvas, layer);
             const pageLabel = el('span text-sm tabular-nums text-muted');
-            const prev = el('button btn-ghost btn-sm', { type: 'button', 'aria-label': 'Halaman sebelumnya', onclick: () => go(st.page - 1) }, '‹');
-            const next = el('button btn-ghost btn-sm', { type: 'button', 'aria-label': 'Halaman berikutnya', onclick: () => go(st.page + 1) }, '›');
+            const prev = el('button btn-ghost btn-sm min-w-9 text-base', { type: 'button', 'aria-label': 'Halaman sebelumnya', onclick: () => go(st.page - 1) }, '‹');
+            const next = el('button btn-ghost btn-sm min-w-9 text-base', { type: 'button', 'aria-label': 'Halaman berikutnya', onclick: () => go(st.page + 1) }, '›');
             const copyAll = el('button btn-ghost btn-sm', { type: 'button', onclick: () => copyToAll() }, 'Salin ke semua halaman (paraf)');
 
             container.append(

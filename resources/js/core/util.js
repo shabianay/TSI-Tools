@@ -154,11 +154,12 @@ export function formValues(form) {
 /** Opsi "target ukuran" bersama untuk alat kompres (default: di bawah 1 MB). */
 export function targetFields({ extra = [] } = {}) {
     return el('div rounded-md border border-line bg-canvas p-4 space-y-3',
-        el('label check items-center font-medium',
+        el('label check flex-wrap items-center gap-y-2 font-medium',
             el('input', { type: 'checkbox', name: 'target', checked: true }),
             el('span', 'Kecilkan sampai di bawah'),
-            el('input input w-20 py-1', { type: 'number', name: 'targetMb', min: 0.1, step: 0.1, value: 1 }),
-            el('span', 'MB')),
+            el('span inline-flex items-center gap-2',
+                el('input input w-20 py-1', { type: 'number', name: 'targetMb', min: 0.1, step: 0.1, value: 1, 'aria-label': 'Target ukuran (MB)' }),
+                el('span', 'MB'))),
         el('p text-xs text-muted',
             'Sistem mencoba beberapa pengaturan dan memilih hasil paling jelas yang masih di bawah target. ' +
             'Ada batas bawah supaya teks & gambar tetap terbaca.'),

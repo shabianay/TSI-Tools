@@ -47,13 +47,13 @@ export function mountTool(root, cfg) {
 
     // --- Langkah ---------------------------------------------------------
     const steps = el(
-        'ol stepper mb-6 flex items-center gap-2 sm:gap-3',
+        'ol stepper mb-6 flex items-center gap-1.5 min-[360px]:gap-2 sm:gap-3',
         { 'aria-label': 'Langkah' },
         ['Unggah', 'Atur', 'Unduh'].map((label, i) =>
             el('li', { dataset: { step: i + 1 } },
                 el('span dot', String(i + 1)),
                 el('span label', label),
-                i < 2 ? el('span ml-1 h-px w-6 bg-line-strong sm:ml-2 sm:w-12', { 'aria-hidden': 'true' }) : null,
+                i < 2 ? el('span ml-1 h-px w-3 bg-line-strong min-[360px]:w-6 sm:ml-2 sm:w-12', { 'aria-hidden': 'true' }) : null,
             ),
         ),
     );
@@ -94,8 +94,8 @@ export function mountTool(root, cfg) {
     // --- Atur ------------------------------------------------------------
     const optionsForm = el('form space-y-5', { onsubmit: (e) => e.preventDefault() });
     const warnBox = el('div hidden rounded-md border border-warn/25 bg-warn-soft px-4 py-3 text-sm text-warn');
-    const runBtn = el('button btn-primary', { type: 'button', onclick: () => start() }, cfg.runLabel || 'Proses');
-    const resetBtn = el('button btn-ghost', { type: 'button', onclick: () => reset() }, 'Mulai lagi');
+    const runBtn = el('button btn-primary max-sm:flex-1', { type: 'button', onclick: () => start() }, cfg.runLabel || 'Proses');
+    const resetBtn = el('button btn-ghost max-sm:flex-1', { type: 'button', onclick: () => reset() }, 'Mulai lagi');
     const optionsCard = el('section hidden card mb-5',
         el('h2 border-b border-line px-5 py-3.5 text-[15px] font-semibold', 'Pengaturan'),
         el('div px-5 py-5', optionsForm, warnBox),
@@ -228,7 +228,7 @@ export function mountTool(root, cfg) {
                             previewable ? info : ''),
                         view,
                         el('span hidden tabular-nums text-muted sm:inline', formatBytes(f.size)),
-                        el('button rounded p-1 text-muted transition-colors hover:bg-bad-soft hover:text-bad', { type: 'button', 'aria-label': `Hapus ${f.name}`, onclick: () => setFiles(api.files.filter((_, k) => k !== i)) }, icon('x')),
+                        el('button -mr-1.5 grid size-9 shrink-0 place-items-center rounded-md text-muted transition-colors hover:bg-bad-soft hover:text-bad', { type: 'button', 'aria-label': `Hapus ${f.name}`, onclick: () => setFiles(api.files.filter((_, k) => k !== i)) }, icon('x')),
                     ),
                 );
             });

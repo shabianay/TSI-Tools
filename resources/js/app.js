@@ -30,3 +30,6 @@ document.addEventListener('submit', (e) => {
 document.addEventListener('change', (e) => {
     if (e.target.matches?.('[data-autosubmit]')) e.target.form?.requestSubmit();
 });
+
+const toolSearch = document.querySelector('[data-tool-search]');
+if (toolSearch) import('./home-search.js').then((m) => m.initToolSearch(toolSearch));

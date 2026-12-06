@@ -24,7 +24,7 @@ export default function (root) {
                 const node = el('div thumb',
                     el('img', { src: url, alt: f.name, loading: 'lazy' }),
                     el('span thumb-label max-w-full truncate', { title: f.name }, `${i + 1}. ${f.name}`),
-                    el('button absolute right-1 top-1 grid size-6 place-items-center rounded-full bg-white/90 text-xs text-muted shadow hover:text-bad', {
+                    el('button absolute right-1 top-1 grid size-8 place-items-center rounded-full bg-white/90 text-xs text-muted shadow hover:text-bad', {
                         type: 'button', 'aria-label': 'Hapus gambar',
                         onclick: (e) => {
                             e.stopPropagation();
