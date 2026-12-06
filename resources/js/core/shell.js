@@ -1,5 +1,6 @@
 import { el, formatBytes, percent, downloadBlob, formValues, extOf, nextFrame } from './util.js';
 import { friendlyError, memoryWarning, UserError } from './errors.js';
+import { canPreview, fillThumb, openPreview } from './file-preview.js';
 
 /**
  * Kerangka umum setiap alat: 1) unggah  2) atur  3) unduh.
@@ -87,6 +88,7 @@ export function mountTool(root, cfg) {
 
     const fileBar = el('div hidden mb-3 flex flex-wrap items-center gap-2');
     const fileList = el('ul hidden mb-5 card divide-y divide-line');
+    let fileListGen = 0; // daftar dirender ulang → thumbnail lama dibuang
     const workspace = el('div hidden mb-5');
 
     // --- Atur ------------------------------------------------------------
@@ -197,12 +199,35 @@ export function mountTool(root, cfg) {
         fileList.innerHTML = '';
         fileList.classList.toggle('hidden', !has || !!cfg.ownFileList);
         if (!cfg.ownFileList) {
+            const listGen = ++fileListGen;
+            const stale = () => listGen !== fileListGen;
             api.files.forEach((f, i) => {
+                const badge = el('span w-11 shrink-0 rounded border border-line bg-canvas py-0.5 text-center text-[11px] font-semibold uppercase text-slate', extOf(f.name));
+                const previewable = canPreview(f);
+                const info = el('span block truncate text-xs text-muted', previewable ? 'Menyiapkan pratinjau…' : '');
+                let lead = badge;
+                let view = '';
+                if (previewable) {
+                    lead = el('button grid size-14 shrink-0 place-items-center overflow-hidden rounded border border-line bg-canvas p-0.5 transition-colors enabled:hover:border-brand', {
+                        type: 'button', 'aria-label': `Pratinjau ${f.name}`, title: 'Lihat pratinjau', onclick: () => openPreview(f),
+                    }, badge);
+                    view = el('button btn-ghost btn-sm shrink-0', { type: 'button', onclick: () => openPreview(f) }, 'Lihat');
+                    fillThumb(f, lead, info, stale).then((ok) => {
+                        if (ok === false) {
+                            view.remove();
+                            lead.disabled = true;
+                            lead.removeAttribute('title');
+                        }
+                    });
+                }
                 fileList.append(
                     el('li flex items-center gap-3 px-4 py-3 text-sm',
-                        el('span w-11 shrink-0 rounded border border-line bg-canvas py-0.5 text-center text-[11px] font-semibold uppercase text-slate', extOf(f.name)),
-                        el('span min-w-0 flex-1 truncate font-medium', { title: f.name }, f.name),
-                        el('span tabular-nums text-muted', formatBytes(f.size)),
+                        lead,
+                        el('span min-w-0 flex-1',
+                            el('span block truncate font-medium', { title: f.name }, f.name),
+                            previewable ? info : ''),
+                        view,
+                        el('span hidden tabular-nums text-muted sm:inline', formatBytes(f.size)),
                         el('button rounded p-1 text-muted transition-colors hover:bg-bad-soft hover:text-bad', { type: 'button', 'aria-label': `Hapus ${f.name}`, onclick: () => setFiles(api.files.filter((_, k) => k !== i)) }, icon('x')),
                     ),
                 );
