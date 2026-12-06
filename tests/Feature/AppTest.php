@@ -296,11 +296,18 @@ class AppTest extends TestCase
         $res = $this->post($this->loginUrl(), ['email' => 'pemilik@contoh.test', 'password' => 'password-rahasia']);
         $cookie = collect($res->headers->getCookies())->first(fn ($c) => $c->getName() === \App\Support\PageCache::ADMIN_COOKIE);
         $this->assertNotNull($cookie);
-        $this->assertSame('1', $cookie->getValue()); // tidak dienkripsi: dibaca Apache
+        // Token acak, tidak dienkripsi (dibaca Apache), dengan file pasangannya di folder token
+        $token = $cookie->getValue();
+        $this->assertMatchesRegularExpression('/^[a-f0-9]{64}$/', $token);
+        $this->assertTrue($cookie->isHttpOnly());
+        $this->assertFileExists(\App\Support\PageCache::tokenDir().'/'.$token);
+        $this->assertFileExists(\App\Support\PageCache::tokenDir().'/.htaccess');
 
-        $res = $this->post('/keluar');
+        // Keluar → token dicabut, cookie dihapus
+        $res = $this->withUnencryptedCookie(\App\Support\PageCache::ADMIN_COOKIE, $token)->post('/keluar');
         $cookie = collect($res->headers->getCookies())->first(fn ($c) => $c->getName() === \App\Support\PageCache::ADMIN_COOKIE);
         $this->assertTrue($cookie->isCleared());
+        $this->assertFileDoesNotExist(\App\Support\PageCache::tokenDir().'/'.$token);
     }
 
     public function test_proxy_cloudflare(): void

@@ -18,6 +18,9 @@ class PageCache
 {
     public const ADMIN_COOKIE = 'tsi_admin';
 
+    /** Umur token pengelola (hari), sama dengan umur cookie-nya. */
+    public const ADMIN_DAYS = 30;
+
     /** Nama route yang boleh disimpan sebagai halaman statis. */
     public const ROUTES = ['home', 'tool', 'guide', 'guide.show'];
 
@@ -29,6 +32,43 @@ class PageCache
     public static function dir(): string
     {
         return public_path('page-cache');
+    }
+
+    /**
+     * Folder token pengelola. Apache (public/.htaccess) melewati halaman statis hanya bila nilai cookie
+     * ADMIN_COOKIE adalah nama file di sini, jadi cookie palsu tidak bisa memaksa halaman diproses PHP.
+     * Tidak bisa diakses dari web (.htaccess "Require all denied", nama file acak 64 karakter).
+     */
+    public static function tokenDir(): string
+    {
+        return public_path('.tsi-admin');
+    }
+
+    /** Buat token baru untuk pengelola yang baru login (dan buang token kedaluwarsa). */
+    public static function issueAdminToken(): string
+    {
+        $dir = self::tokenDir();
+        File::ensureDirectoryExists($dir, 0750);
+        if (! is_file($dir.'/.htaccess')) {
+            File::put($dir.'/.htaccess', "Require all denied
+");
+        }
+        foreach (File::files($dir) as $f) {
+            if (preg_match('/^[a-f0-9]{64}$/', $f->getFilename()) && $f->getMTime() < time() - self::ADMIN_DAYS * 86400) {
+                @unlink($f->getPathname());
+            }
+        }
+        $token = bin2hex(random_bytes(32));
+        File::put($dir.'/'.$token, '');
+
+        return $token;
+    }
+
+    public static function revokeAdminToken(?string $token): void
+    {
+        if (is_string($token) && preg_match('/^[a-f0-9]{64}$/', $token)) {
+            @unlink(self::tokenDir().'/'.$token);
+        }
     }
 
     /** "/" → index.html, "/alat/kompres-pdf" → alat/kompres-pdf.html */

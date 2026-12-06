@@ -57,13 +57,15 @@ class AuthController extends Controller
         RateLimiter::clear($key);
         $request->session()->regenerate();
 
-        // Penanda (bukan rahasia) agar Apache melewati halaman statis dan menampilkan menu pengelola
+        // Token acak agar Apache melewati halaman statis (menu pengelola tampil). Cookie palsu tidak berlaku:
+        // Apache memeriksa token ini di folder PageCache::tokenDir().
         return redirect()->intended(route('history'))
-            ->withCookie(cookie(PageCache::ADMIN_COOKIE, '1', 60 * 24 * 30));
+            ->withCookie(cookie(PageCache::ADMIN_COOKIE, PageCache::issueAdminToken(), 60 * 24 * PageCache::ADMIN_DAYS));
     }
 
     public function logout(Request $request)
     {
+        PageCache::revokeAdminToken($request->cookie(PageCache::ADMIN_COOKIE));
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

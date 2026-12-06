@@ -10,7 +10,7 @@ EX_DIRS = {'node_modules', '.git', 'vendor', 'tests', '.impeccable', 'dist', '.i
 EX_REL = ['.env', '.env.backup', '.env.production', '.phpunit.result.cache', 'phpunit.xml', 'public/hot',
           'database/database.sqlite*', 'storage/logs/*.log', 'storage/framework/sessions/*', 'storage/framework/views/*',
           'storage/framework/cache/data/*', 'storage/framework/testing/*', 'storage/app/backups*', 'bootstrap/cache/*.php',
-          'public/page-cache*', '*.pdf', 'PRODUCT.md']
+          'public/page-cache*', 'public/.tsi-admin*', '*.pdf', 'PRODUCT.md']
 
 
 def skip(rel):

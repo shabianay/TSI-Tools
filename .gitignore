@@ -23,6 +23,7 @@ yarn-error.log
 /.zed
 /public/vendor
 /public/page-cache
+/public/.tsi-admin
 /dist
 
 # Dokumen perencanaan pribadi (repo publik)

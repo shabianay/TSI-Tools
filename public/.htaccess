@@ -64,17 +64,22 @@
     RewriteCond %{REQUEST_FILENAME}.gz -f
     RewriteRule ^(vendor/.+\.(wasm|js))$ $1.gz [L,E=no-gzip:1]
 
-    # Halaman publik statis (public/page-cache) untuk pengunjung — dilayani tanpa PHP.
-    # Pengelola (cookie tsi_admin) dan request dengan query string tetap ke Laravel.
+    # Folder token pengelola tidak boleh dibuka dari web
+    RewriteRule ^\.tsi-admin(/|$) - [F,L]
+
+    # Halaman publik statis (public/page-cache) — dilayani tanpa PHP, juga bila alamatnya diberi
+    # query string (?x=1, utm_…): halaman publik tidak memakai query, jadi tidak bisa dipakai memaksa PHP.
+    # Hanya pengelola dengan token sah (cookie tsi_admin = nama file di public/.tsi-admin) yang dilewatkan
+    # ke Laravel; cookie palsu tetap mendapat halaman statis.
+    RewriteCond %{HTTP_COOKIE} (?:^|;\s*)tsi_admin=([a-f0-9]{64})(?:;|$)
+    RewriteCond %{DOCUMENT_ROOT}/.tsi-admin/%1 -f
+    RewriteRule ^ - [S=2]
+
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
-    RewriteCond %{QUERY_STRING} ^$
-    RewriteCond %{HTTP_COOKIE} !(^|;\s*)tsi_admin=
     RewriteCond %{DOCUMENT_ROOT}/page-cache/index.html -f
     RewriteRule ^$ page-cache/index.html [L]
 
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
-    RewriteCond %{QUERY_STRING} ^$
-    RewriteCond %{HTTP_COOKIE} !(^|;\s*)tsi_admin=
     RewriteCond %{DOCUMENT_ROOT}/page-cache/$1.html -f
     RewriteRule ^([a-z0-9-]+(?:/[a-z0-9-]+)*)$ page-cache/$1.html [L]
 

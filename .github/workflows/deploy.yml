@@ -184,6 +184,10 @@ jobs:
           curl -sI "$SITE_URL/alat/kompres-pdf" | grep -i '^x-page-cache: HIT' >/dev/null \
             && echo "Halaman statis aktif (tanpa PHP)." \
             || echo "::warning::Header x-page-cache tidak ditemukan — cek PAGE_CACHE=true di .env server."
+          # Query string & cookie pengelola palsu tidak boleh memaksa halaman diproses PHP
+          for args in "$SITE_URL/alat/kompres-pdf?x=1" "-H Cookie:tsi_admin=1 $SITE_URL/alat/kompres-pdf"                       "-H Cookie:tsi_admin=$(printf 'a%.0s' $(seq 64)) $SITE_URL/panduan"; do
+            curl -sI $args | grep -qi '^x-page-cache: HIT'               && echo "Statis: $args" || echo "::warning::Tidak dilayani statis: $args"
+          done
 
       - name: Hapus kunci SSH
         if: always()
