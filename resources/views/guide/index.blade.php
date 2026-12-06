@@ -1,4 +1,4 @@
-@extends('layouts.app', ['title' => 'Panduan Pemakaian', 'description' => 'Cara memakai setiap alat TheSolutionID-Tools langkah demi langkah dengan gambar: kompres PDF, konversi Word/PDF, pas foto dan ganti background, OCR, gabung, pisah, dan tanda tangan PDF.'])
+@extends('layouts.app', ['title' => 'Panduan Pemakaian', 'description' => 'Cara memakai setiap alat TheSolutionID Tools langkah demi langkah dengan gambar: kompres PDF, konversi Word/PDF, pas foto dan ganti background, OCR, gabung, pisah, dan tanda tangan PDF.'])
 
 @section('content')
 <div class="mb-10 max-w-2xl">

@@ -7,7 +7,7 @@
     'name' => 'Cara memakai '.$tool['name'],
     'description' => $guide['intro'],
     'inLanguage' => 'id',
-    'tool' => [['@type' => 'HowToTool', 'name' => config('app.name').' — '.$tool['name']]],
+    'tool' => [['@type' => 'HowToTool', 'name' => 'TheSolutionID Tools — '.$tool['name']]],
     'step' => collect($guide['steps'])->values()->map(fn ($s, $i) => array_filter([
         '@type' => 'HowToStep',
         'position' => $i + 1,

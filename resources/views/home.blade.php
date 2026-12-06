@@ -1,11 +1,39 @@
-@extends('layouts.app', ['title' => 'Kompres PDF, Konversi & OCR Dokumen Gratis'])
+@extends('layouts.app', [
+    'fullTitle' => 'TheSolutionID Tools (The Solution ID) – Kompres PDF, Konversi & OCR Gratis',
+    'description' => 'TheSolutionID Tools dari The Solution ID: kompres PDF di bawah 1 MB, Word ke PDF, PDF ke Word, OCR, pas foto, gabung & pisah PDF. Gratis, tanpa daftar, file tidak diunggah.',
+])
 
 @push('head')
+{{-- WebSite + Organization: dipakai Google untuk nama situs di hasil pencarian & mengaitkan merek --}}
+<script type="application/ld+json">{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        [
+            '@type' => 'WebSite',
+            '@id' => route('home').'#website',
+            'name' => 'TheSolutionID Tools',
+            'alternateName' => ['The Solution ID Tools', 'Tools The Solution ID', 'TheSolutionID-Tools', 'TSI Tools'],
+            'url' => route('home'),
+            'inLanguage' => 'id',
+            'publisher' => ['@id' => 'https://thesolutionid.my.id/#organization'],
+        ],
+        [
+            '@type' => 'Organization',
+            '@id' => 'https://thesolutionid.my.id/#organization',
+            'name' => 'The Solution ID',
+            'alternateName' => ['TheSolutionID', 'The Solution ID Indonesia'],
+            'url' => 'https://thesolutionid.my.id/',
+            'logo' => asset('apple-touch-icon.png'),
+        ],
+    ],
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 <script type="application/ld+json">{!! json_encode([
     '@context' => 'https://schema.org',
     '@type' => 'WebApplication',
-    'name' => config('app.name'),
+    'name' => 'TheSolutionID Tools',
+    'alternateName' => 'The Solution ID Tools',
     'url' => route('home'),
+    'publisher' => ['@id' => 'https://thesolutionid.my.id/#organization'],
     'applicationCategory' => 'UtilitiesApplication',
     'operatingSystem' => 'Semua (berjalan di browser)',
     'inLanguage' => 'id',
@@ -17,8 +45,9 @@
 
 @section('content')
 <div class="mb-8 sm:mb-10">
+    <p class="mb-1.5 text-[13px] font-semibold tracking-wide text-accent">TheSolutionID Tools</p>
     <h1 class="font-display text-[28px] leading-tight sm:text-[34px]">Mau mengerjakan apa?</h1>
-    <p class="mt-2 max-w-2xl text-muted">Kompres PDF sampai di bawah 1 MB, ubah Word ke PDF atau PDF ke Word, buat pas foto, dan baca teks dari hasil scan. Gratis, tanpa daftar, dan file diproses di browser ini tanpa diunggah.</p>
+    <p class="mt-2 max-w-2xl text-muted">Dari The Solution ID: kompres PDF sampai di bawah 1 MB, ubah Word ke PDF atau PDF ke Word, buat pas foto, dan baca teks dari hasil scan. Gratis, tanpa daftar, dan file diproses di browser ini tanpa diunggah.</p>
 
     <div class="mt-6 max-w-2xl">
         <label for="cari-alat" class="sr-only">Cari alat</label>

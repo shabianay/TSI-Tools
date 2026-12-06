@@ -7,8 +7,10 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
     @endauth
     @php
-        $siteName = config('app.name');
-        $pageTitle = isset($title) ? $title.' · '.$siteName : $siteName;
+        // Nama merek untuk mesin pencari: "TheSolutionID Tools" (dengan spasi, bukan tanda hubung) agar cocok
+        // dengan pencarian "tools thesolutionid" maupun "the solution id tools".
+        $siteName = 'TheSolutionID Tools';
+        $pageTitle = $fullTitle ?? (isset($title) ? $title.' · '.$siteName : $siteName);
         $pageDesc = $description ?? 'Kompres PDF di bawah 1 MB, ubah Word ke PDF, PDF ke Word, OCR scan, gabung dan pisah PDF. Gratis, tanpa daftar, dan file diproses di perangkat Anda tanpa diunggah.';
         $canonical = url()->current();
     @endphp
@@ -40,7 +42,7 @@
 <body class="flex min-h-screen flex-col">
         <header class="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur-sm">
             <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:h-16 sm:gap-8 sm:px-6">
-                <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-2 sm:gap-2.5" aria-label="TheSolutionID-Tools, ke beranda">
+                <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-2 sm:gap-2.5" aria-label="TheSolutionID Tools, ke beranda">
                     @include('partials.brand', ['size' => 24])
                     <span class="font-display whitespace-nowrap text-[15px] leading-none sm:text-[17px]">TheSolutionID<span class="text-muted max-[359px]:hidden">-Tools</span></span>
                 </a>
@@ -80,7 +82,7 @@
                     <svg viewBox="0 0 24 24" class="mt-px size-4 shrink-0 text-slate" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
                     <span>File diproses di perangkat ini dan tidak pernah diunggah ke server.</span>
                 </p>
-                <p class="sm:text-right">© {{ date('Y') }} <a href="https://thesolutionid.my.id/" class="font-medium text-ink underline decoration-line underline-offset-2 transition-colors hover:text-accent hover:decoration-accent">TheSolutionID</a> · Butuh website untuk bisnis? <a href="https://thesolutionid.my.id/" class="whitespace-nowrap font-medium text-accent hover:underline">Kunjungi kami</a></p>
+                <p class="sm:text-right">© {{ date('Y') }} <a href="https://thesolutionid.my.id/" class="font-medium text-ink underline decoration-line underline-offset-2 transition-colors hover:text-accent hover:decoration-accent">The Solution ID</a> · Butuh website untuk bisnis? <a href="https://thesolutionid.my.id/" class="whitespace-nowrap font-medium text-accent hover:underline">Kunjungi kami</a></p>
             </div>
         </footer>
 </body>

@@ -27,7 +27,11 @@ Route::get('/sitemap.xml', function () {
     $urls = collect([route('home'), route('guide')])
         ->merge(collect(\App\Support\Tools::all())->keys()->flatMap(fn ($s) => [route('tool', $s), route('guide.show', $s)]));
 
-    return response()->view('sitemap', ['urls' => $urls])
+    // Tanggal deploy terakhir (manifest build berubah setiap deploy)
+    $manifest = public_path('build/manifest.json');
+    $lastmod = date('Y-m-d', is_file($manifest) ? filemtime($manifest) : time());
+
+    return response()->view('sitemap', ['urls' => $urls, 'lastmod' => $lastmod])
         ->header('Content-Type', 'application/xml; charset=UTF-8')
         ->header('Cache-Control', 'public, max-age=3600')->header('X-Public-Cache', '1');
 })->name('sitemap')->withoutMiddleware($noSession);
