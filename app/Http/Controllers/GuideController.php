@@ -14,7 +14,7 @@ class GuideController extends Controller
             'groupNames' => Tools::GROUPS,
             'images' => [
                 'beranda' => Guide::image('umum-beranda'),
-                'alat' => Guide::image('kompres-pdf-3'),
+                'alat' => Guide::image('kompres-pdf-2'), // daftar file dengan pratinjau + pengaturan
             ],
         ]);
     }

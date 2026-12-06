@@ -1,4 +1,4 @@
-@extends('layouts.app', ['title' => 'Panduan Pemakaian', 'description' => 'Cara memakai setiap alat TheSolutionID-Tools langkah demi langkah dengan gambar: kompres PDF, konversi Word/PDF, OCR, gabung dan pisah PDF.'])
+@extends('layouts.app', ['title' => 'Panduan Pemakaian', 'description' => 'Cara memakai setiap alat TheSolutionID-Tools langkah demi langkah dengan gambar: kompres PDF, konversi Word/PDF, pas foto dan ganti background, OCR, gabung, pisah, dan tanda tangan PDF.'])
 
 @section('content')
 <div class="mb-10 max-w-2xl">
@@ -10,8 +10,8 @@
     <h2 id="dasar" class="font-display mb-5 text-xl">Dasar-dasar</h2>
     <ol class="space-y-8">
         @foreach ([
-            ['Pilih alat dari beranda', 'Tidak perlu daftar atau login. Alat dikelompokkan menjadi Kompresi, Konversi, OCR, dan Edit PDF; klik nama alat untuk membukanya. Di setiap halaman alat ada tombol **Cara pakai** yang membuka panduan alat tersebut.', 'beranda'],
-            ['Unggah, atur, unduh', 'Letakkan file di kotak unggah, atur pilihan seperlunya, lalu klik tombol proses. Hasil langsung bisa diunduh. Setelah selesai, klik **Hapus hasil & file** bila memakai komputer bersama.', 'alat'],
+            ['Pilih alat dari beranda', 'Tidak perlu daftar atau login. Alat dikelompokkan menjadi Kompresi, Konversi, Foto & Gambar, OCR, dan Edit PDF; klik nama alat untuk membukanya. Di setiap halaman alat ada tombol **Cara pakai** yang membuka panduan alat tersebut.', 'beranda'],
+            ['Unggah, atur, unduh', 'Letakkan file di kotak unggah. Setiap file langsung tampil dengan pratinjau (gambar halaman pertama atau foto, beserta jumlah halaman atau ukurannya); klik **Lihat** untuk memeriksa isinya sebelum diproses. File yang rusak atau berpassword ditandai di daftar. Atur pilihan seperlunya, lalu klik tombol proses. Hasil langsung bisa diunduh. Setelah selesai, klik **Hapus hasil & file** bila memakai komputer bersama.', 'alat'],
         ] as $i => [$title, $body, $img])
             @include('guide._step', ['n' => $i + 1, 'title' => $title, 'body' => $body, 'image' => $images[$img] ?? null, 'alt' => $title])
         @endforeach
@@ -46,7 +46,7 @@
     <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-muted marker:text-line-strong">
         <li>File diproses di browser perangkat ini dan tidak pernah dikirim ke server. Menutup tab berarti hasil yang belum diunduh ikut hilang.</li>
         <li>Batas ukuran file mengikuti memori perangkat. File sangat besar (puluhan MB) sebaiknya diproses di laptop; aplikasi memberi peringatan bila berisiko.</li>
-        <li>Pemakaian pertama Kompres PDF dan OCR mengunduh mesin pemroses (±16–30 MB) sekali saja, lalu tersimpan di cache browser.</li>
+        <li>Pemakaian pertama beberapa alat mengunduh mesin pemroses sekali saja, lalu tersimpan di cache browser: Kompres PDF dan OCR (±16–30 MB), pembaca HEIC untuk foto iPhone, dan model AI pemisah latar untuk Ganti Background serta Warna latar pas foto (±10 MB).</li>
         <li>Bila terjadi error, pesan di layar menjelaskan penyebab dan langkah berikutnya.</li>
     </ul>
 </section>
