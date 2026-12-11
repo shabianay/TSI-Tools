@@ -104,6 +104,29 @@
     </div>
 </div>
 
+<section class="prose-guide mt-14 border-t border-line pt-10" aria-labelledby="tentang">
+    <h2 id="tentang" class="font-display text-xl leading-snug sm:text-2xl">Tentang TheSolutionID Tools</h2>
+    <div class="mt-5 grid gap-x-10 gap-y-6 md:grid-cols-2">
+        @php($a = fn (string $slug, string $teks) => '<a href="'.route('tool', $slug).'" class="font-medium text-accent hover:underline">'.e($teks).'</a>')
+        <div>
+            <h3 class="font-semibold">Untuk keperluan apa saja?</h3>
+            <p class="mt-1 leading-relaxed text-muted">Misalnya untuk menyiapkan berkas pendaftaran dan lamaran kerja: {!! $a('kompres-pdf', 'kompres PDF di bawah 1 MB') !!}, {!! $a('gambar-ke-pdf', 'gabungkan foto menjadi satu PDF') !!}, {!! $a('ktp-satu-halaman', 'susun KTP depan belakang di satu halaman') !!}, dan {!! $a('ubah-ukuran-foto', 'buat pas foto 3×4 atau 4×6') !!} dengan {!! $a('ganti-background-foto', 'latar merah atau biru') !!}.</p>
+        </div>
+        <div>
+            <h3 class="font-semibold">Apakah file saya diunggah?</h3>
+            <p class="mt-1 leading-relaxed text-muted">Tidak. Semua alat bekerja di browser perangkat Anda, jadi KTP, ijazah, atau slip gaji tidak dikirim ke server. Bila tab ditutup, file dan hasil yang belum diunduh ikut hilang.</p>
+        </div>
+        <div>
+            <h3 class="font-semibold">Apakah benar gratis?</h3>
+            <p class="mt-1 leading-relaxed text-muted">Ya. Tidak perlu mendaftar, dan hasilnya tidak diberi watermark situs ini. Ukuran file hanya dibatasi oleh memori HP atau laptop yang dipakai.</p>
+        </div>
+        <div>
+            <h3 class="font-semibold">Siapa yang membuatnya?</h3>
+            <p class="mt-1 leading-relaxed text-muted">Alat ini dibuat dan dikelola oleh <a href="https://thesolutionid.my.id/" class="font-medium text-accent hover:underline">The Solution ID</a>. Baru pertama kali memakai? Mulai dari <a href="{{ route('guide') }}" class="font-medium text-accent hover:underline">panduan bergambar</a>.</p>
+        </div>
+    </div>
+</section>
+
 @if ($recent->isNotEmpty())
     <section class="mt-12" aria-labelledby="recent">
         <div class="mb-3 flex items-baseline justify-between">

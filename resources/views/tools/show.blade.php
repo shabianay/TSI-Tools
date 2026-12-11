@@ -1,4 +1,36 @@
-@extends('layouts.app', ['title' => $tool['name'].' Online Gratis', 'description' => $tool['desc'].' Gratis, tanpa daftar, file tidak diunggah ke server.'])
+@extends('layouts.app', [
+    'title' => $content['title'] ?? $tool['name'].' Online Gratis',
+    'description' => $content['meta'] ?? $tool['desc'].' Gratis, tanpa daftar, file tidak diunggah ke server.',
+])
+
+@push('head')
+<script type="application/ld+json">{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        [
+            '@type' => 'WebApplication',
+            'name' => $tool['name'],
+            'description' => $content['meta'] ?? $tool['desc'],
+            'url' => route('tool', $tool['slug']),
+            'applicationCategory' => 'UtilitiesApplication',
+            'operatingSystem' => 'Semua (berjalan di browser)',
+            'browserRequirements' => 'Membutuhkan JavaScript',
+            'inLanguage' => 'id',
+            'isAccessibleForFree' => true,
+            'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'IDR'],
+            'isPartOf' => ['@id' => route('home').'#website'],
+            'publisher' => ['@id' => 'https://thesolutionid.my.id/#organization'],
+        ],
+        [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'TheSolutionID Tools', 'item' => route('home')],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => $tool['name'], 'item' => route('tool', $tool['slug'])],
+            ],
+        ],
+    ],
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
 <div class="mb-5 flex items-center gap-3 text-sm">
@@ -33,6 +65,10 @@
         <noscript>
             <p class="mt-4 rounded-md border border-bad/20 bg-bad-soft p-4 text-sm text-bad">Alat ini membutuhkan JavaScript karena semua file diproses di browser.</p>
         </noscript>
+
+        @if ($content)
+            @include('tools._penjelasan')
+        @endif
     </div>
 
     <aside class="space-y-5 lg:pt-1" aria-label="Bantuan dan alat terkait">

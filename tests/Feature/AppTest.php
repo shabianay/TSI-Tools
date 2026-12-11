@@ -115,7 +115,7 @@ class AppTest extends TestCase
     {
         $this->get('/alat/kompres-pdf')->assertOk()
             ->assertSee('content="index, follow', false)->assertSee('rel="canonical"', false)
-            ->assertSee('<title>Kompres PDF Online Gratis', false);
+            ->assertSee('<title>Kompres PDF di Bawah 1 MB', false);
         $this->get('/panduan/ocr')->assertOk()->assertSee('"@type":"HowTo"', false);
 
         $this->get('/robots.txt')->assertOk()->assertSee('Sitemap:')->assertDontSee(config('app.admin_path'));
@@ -124,6 +124,34 @@ class AppTest extends TestCase
         $this->assertStringNotContainsString(config('app.admin_path'), $sitemap->getContent());
 
         $this->get('/'.config('app.admin_path'))->assertHeader('X-Robots-Tag', 'noindex, nofollow')->assertSee('content="noindex, nofollow"', false);
+    }
+
+    public function test_setiap_alat_punya_penjelasan_unik(): void
+    {
+        $tools = Tools::all();
+        $all = \App\Support\ToolContent::all();
+        $this->assertSame([], array_diff(array_keys($tools), array_keys($all)), 'Alat tanpa penjelasan');
+        $this->assertSame([], array_diff(array_keys($all), array_keys($tools)), 'Penjelasan tanpa alat');
+
+        foreach (['title', 'meta', 'guide', 'heading'] as $key) {
+            $this->assertCount(count($all), array_unique(array_column($all, $key)), "$key ada yang kembar");
+        }
+
+        foreach ($all as $slug => $c) {
+            $this->assertLessThanOrEqual(48, mb_strlen($c['title']), "Judul $slug terlalu panjang");
+            $this->assertLessThanOrEqual(160, mb_strlen($c['meta']), "Deskripsi $slug terlalu panjang");
+            $this->assertNotContains($slug, $c['next']);
+            $this->assertSame([], array_diff($c['next'], array_keys($tools)), "Tautan $slug ke alat yang tidak ada");
+
+            $html = $this->get("/alat/$slug")->assertOk()->assertSee($c['heading'])->assertSee($c['faq'][0][0])->getContent();
+            $this->assertSame(1, substr_count($html, '<h1'), "$slug harus punya satu h1");
+            $this->assertStringNotContainsString('**', strip_tags($html), "Markdown mentah di $slug");
+            preg_match('~<script type="application/ld\+json">(.*?)</script>~s', $html, $m);
+            $ld = json_decode($m[1] ?? '', true);
+            $this->assertSame(['WebApplication', 'BreadcrumbList'], array_column($ld['@graph'] ?? [], '@type'));
+
+            $this->get("/panduan/$slug")->assertOk()->assertSee($c['guide']);
+        }
     }
 
     public function test_form_login_mengirim_ke_alamat_rahasia(): void

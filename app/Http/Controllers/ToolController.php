@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\TaskLog;
+use App\Support\Guide;
+use App\Support\ToolContent;
 use App\Support\Tools;
 
 class ToolController extends Controller
@@ -21,11 +23,15 @@ class ToolController extends Controller
         $tool = Tools::find($slug);
         abort_if(! $tool, 404);
 
-        $guide = \App\Support\Guide::all()[$slug] ?? null;
+        $guide = Guide::all()[$slug] ?? null;
         $related = collect(Tools::grouped()[$tool['group']] ?? [])->where('slug', '!=', $slug)->values();
+
+        $content = ToolContent::for($slug);
 
         return view('tools.show', [
             'tool' => $tool,
+            'content' => $content,
+            'next' => collect($content['next'] ?? [])->map(fn ($s) => Tools::find($s))->filter()->values(),
             'groupName' => Tools::GROUPS[$tool['group']] ?? '',
             'steps' => collect($guide['steps'] ?? [])->pluck('title'),
             'related' => $related,

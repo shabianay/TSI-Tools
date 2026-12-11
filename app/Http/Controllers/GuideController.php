@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Support\Guide;
+use App\Support\ToolContent;
 use App\Support\Tools;
 
 class GuideController extends Controller
@@ -34,6 +35,7 @@ class GuideController extends Controller
         return view('guide.show', [
             'tool' => $tool,
             'guide' => $guide,
+            'heading' => ToolContent::for($slug)['guide'] ?? 'Cara memakai '.$tool['name'],
             'groupName' => Tools::GROUPS[$tool['group']] ?? '',
             'groups' => Tools::grouped(),
             'groupNames' => Tools::GROUPS,

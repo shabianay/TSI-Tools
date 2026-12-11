@@ -1,10 +1,10 @@
-@extends('layouts.app', ['title' => 'Cara '.$tool['name'].' — Panduan', 'description' => $guide['intro']])
+@extends('layouts.app', ['title' => $heading, 'description' => $guide['intro']])
 
 @push('head')
 <script type="application/ld+json">{!! json_encode([
     '@context' => 'https://schema.org',
     '@type' => 'HowTo',
-    'name' => 'Cara memakai '.$tool['name'],
+    'name' => $heading,
     'description' => $guide['intro'],
     'inLanguage' => 'id',
     'tool' => [['@type' => 'HowToTool', 'name' => 'TheSolutionID Tools — '.$tool['name']]],
@@ -55,7 +55,7 @@
             <div class="min-w-0 max-w-2xl flex-1">
                 <h1 class="flex items-center gap-3 font-display text-[26px] leading-tight sm:text-[30px]">
                     <span class="grid size-10 shrink-0 place-items-center rounded-lg border border-line bg-white text-slate shadow-panel sm:size-11">@include('partials.icon', ['name' => $tool['icon'], 'class' => 'size-[22px] sm:size-6'])</span>
-                    <span class="min-w-0">{{ $tool['name'] }}</span>
+                    <span class="min-w-0">{{ $heading }}</span>
                 </h1>
                 <p class="mt-2.5 text-muted">{{ $guide['intro'] }}</p>
             </div>
